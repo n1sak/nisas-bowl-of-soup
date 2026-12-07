@@ -79,13 +79,22 @@
       const { counts, caps, cw, ch, sizes } = best;
       const out = [];
       let i = 0, rowTop = y0;
+      const per = Math.max(...counts);
       counts.forEach((c, k) => {
-        const x0 = M + (Wa - c * cw) / 2;
+        // A row with fewer photos than the others spreads them across the
+        // whole width and lets them grow a little into the room that leaves
+        // (as far as the row's height allows).
+        const rcw = c < per ? Wa / c : cw;
+        const x0 = M + (Wa - c * rcw) / 2;
         for (let j = 0; j < c; j++, i++) {
-          const { w, h } = sizes[i];
+          let { w, h } = sizes[i];
+          if (rcw > cw) {
+            const g = Math.max(1, Math.min(1.3, (rcw * 0.93) / w, (ch * 0.92) / h));
+            w *= g; h *= g;
+          }
           out.push(slotOf(
-            x0 + cw * (j + 0.5) + (rnd() - 0.5) * cw * 0.03,
-            rowTop + ch / 2 + (rnd() - 0.5) * ch * 0.03, w, h, cw));
+            x0 + rcw * (j + 0.5) + (rnd() - 0.5) * rcw * 0.03,
+            rowTop + ch / 2 + (rnd() - 0.5) * ch * 0.03, w, h, rcw));
         }
         rowTop += ch + caps[k];
       });

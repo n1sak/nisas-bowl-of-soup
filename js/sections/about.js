@@ -27,26 +27,29 @@
       pane.appendChild(para);
     });
 
-    // A little bowl (it stirs, like the button) and a lime (the tier list).
+    // "click me to stir for a surprise", then to its right a little bowl
+    // (it stirs too, with its own spoon) and a lime (the tier list).
     const row = S.el("div", "about-bowls");
+    stirBtn = S.el("button", "ink-btn stir-btn");
+    stirBtn.type = "button";
+    S.text(stirBtn, C.stirPrompt);
+    stirBtn.addEventListener("click", stir);
+
     littleBowl = S.el("button", "pic-btn about-bowl");
     littleBowl.type = "button";
     littleBowl.setAttribute("aria-label", "stir the soup for a surprise");
-    littleBowl.appendChild(mini(["bowlBase", "bowlUnderSpoon"], [140, 805, 1315, 1735], 104));
+    // Her bowl, and her spoon from the same canvas: the spoon stays hidden
+    // until a stir, then dips in and goes round with the big one.
+    littleBowl.appendChild(mini(["bowlBase", "bowlUnderSpoon",
+      { id: "spoon", className: "mini-spoon", wrappers: ["spoon-lift"] }], [140, 805, 1315, 1735], 104));
     littleBowl.addEventListener("click", stir);
     const lime = S.el("button", "pic-btn about-lime");
     lime.type = "button";
     lime.setAttribute("aria-label", "the lime: " + C.tierTitle);
     lime.appendChild(mini(["limeHalf"], S.D.pieces.limeHalf.rect, 50));
     lime.addEventListener("click", () => openTier(lime));
-    row.append(littleBowl, lime);
+    row.append(stirBtn, littleBowl, lime);
     pane.appendChild(row);
-
-    stirBtn = S.el("button", "ink-btn stir-btn");
-    stirBtn.type = "button";
-    S.text(stirBtn, C.stirPrompt);
-    stirBtn.addEventListener("click", stir);
-    pane.appendChild(stirBtn);
 
     buildTier();
   }
@@ -61,7 +64,10 @@
     box.style.setProperty("--mh", y1 - y0);
     box.style.setProperty("--k", (width / (x1 - x0)).toFixed(4) + "px");
     box.setAttribute("aria-hidden", "true");
-    ids.forEach((id) => box.appendChild(S.piece(id, { tag: "span" })));
+    ids.forEach((id) => {
+      const spec = typeof id === "string" ? { id } : id;
+      box.appendChild(S.piece(spec.id, { tag: "span", className: spec.className || "", wrappers: spec.wrappers }));
+    });
     return box;
   }
 
@@ -79,15 +85,22 @@
     card.appendChild(body);
     body.appendChild(S.el("h3", "tier-title", C.tierTitle));
     if (C.tierBest) body.appendChild(S.el("p", "tier-best", C.tierBest));
-    const list = S.el("ol", "tier-list");
-    C.tier.forEach((t, i) => {
+    // One row: the number is written out (not a list marker) so it's in her
+    // letters too, then "soup - restaurant".
+    const row = (num, t) => {
       const li = S.el("li");
-      // the number is written out (not a list marker) so it's in her letters too
       const words = S.el("span", "tier-words");
       words.append(S.el("span", "tier-soup", t.soup), S.el("span", "tier-place", " - " + t.place));
-      li.append(S.el("span", "tier-num", (i + 1) + "."), words);
-      list.appendChild(li);
-    });
+      li.append(S.el("span", "tier-num", num + "."), words);
+      return li;
+    };
+    if (C.tierKey) {
+      const key = S.el("ul", "tier-list tier-key");
+      key.appendChild(row(0, C.tierKey));
+      body.appendChild(key);
+    }
+    const list = S.el("ol", "tier-list");
+    C.tier.forEach((t, i) => list.appendChild(row(i + 1, t)));
     body.appendChild(list);
     const close = S.el("button", "ink-btn tier-close", "close");
     close.type = "button";
@@ -167,9 +180,6 @@
   const STIR_MS = 2600;
   function stir() {
     if (stirring || drag) return;
-    // the little bowl on the page sloshes along
-    const lb = littleBowl && littleBowl.firstChild;
-    if (lb && !S.reducedMotion.matches) { lb.classList.remove("slosh"); void lb.offsetWidth; lb.classList.add("slosh"); }
     if (S.reducedMotion.matches) { surprise(400); return; }
     stirring = true;
     const sc = S.scene, sp = spoon(), lift = liftOf();
@@ -196,9 +206,29 @@
     const pv = m.transformPoint(new DOMPoint(bowl.offsetWidth * 0.46, bowl.offsetHeight * 0.8));
     stirAnims.push(bowl.animate(S.motion.sample((t) => ({ r: 1.1 * amp(t) * Math.sin(phaseAt(t) - 1.1) }), STIR_MS, pv),
       { duration: STIR_MS, composite: "add" }));
+    // ...and so does the little bowl on the page: its spoon appears, dips in
+    // and goes round in step with the big one, and its soup rocks too.
+    const lb = littleBowl && littleBowl.firstChild;
+    const ms = lb && lb.querySelector(".mini-spoon");
+    if (ms) {
+      const km = ms.offsetHeight / (ms._def.rect[3] - ms._def.rect[1]);
+      const mLift = [];
+      for (let i = 0; i <= n; i++) {
+        const t = i / n, d = Math.cos(phaseAt(t)) * 55 * amp(t);
+        mLift.push({ translate: `${(-0.333 * d * km).toFixed(2)}px ${(-0.943 * d * km).toFixed(2)}px` });
+      }
+      lb.classList.add("has-spoon");
+      stirAnims.push(
+        ms.animate(spoonF, { duration: STIR_MS }),
+        ms.querySelector(".spoon-lift").animate(mLift, { duration: STIR_MS }),
+        // (it turns about its own transform-origin, low in the bowl; see the css)
+        lb.animate(S.motion.sample((t) => ({ r: 1.4 * amp(t) * Math.sin(phaseAt(t) - 1.1) }), STIR_MS),
+          { duration: STIR_MS })
+      );
+    }
     sc.els.bowlSteams.forEach((st) => sc.poke(st, "puff"));
     setTimeout(() => { if (stirring) sc.els.bowlSteams.forEach((st) => sc.poke(st, "puff")); }, STIR_MS * 0.5);
-    stirAnims[0].onfinish = () => { stirAnims = []; rest(); surprise(350); };
+    stirAnims[0].onfinish = () => { stirAnims = []; rest(); if (lb) lb.classList.remove("has-spoon"); surprise(350); };
   }
   const PI2 = Math.PI * 2;
 

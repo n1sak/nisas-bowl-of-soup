@@ -24,7 +24,9 @@
     const g = H.glyphs[ch];
     if (!g) return null;
     const s = document.createElement("span");
-    s.className = "g";
+    // her apostrophe and dash came out darker than her other letters, so
+    // they're marked to be shown a little lighter (see .g-light in the css)
+    s.className = ch === "'" || ch === "-" ? "g g-light" : "g";
     s.style.setProperty("--o", g[0]);
     s.style.setProperty("--w", g[1]);
     return s;

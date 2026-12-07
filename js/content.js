@@ -19,8 +19,8 @@ window.SOUP_CONTENT = {
     // A few sentences, in your voice. Each line is a paragraph. To make
     // words a link, write them as { text: "...", href: "..." } inside a list.
     intro: [
-      "hi, i'm nisa! i'm studying cs+math at yale university. i'm from the bay area! #ilovecalifornia",
-      "fun fact: soup is my favorite food... yum!"
+      "hi, i'm nisa! i'm studying cs+math at yale university, and i'm from the bay area! #ilovecalifornia",
+      "fun fact: soup is my favorite food... yum! i'm a soupert - soup expert"
     ],
     // The button under the intro: it stirs the bowl, then opens the photo album.
     stirPrompt: "click me to stir for a surprise",
@@ -28,6 +28,8 @@ window.SOUP_CONTENT = {
     // Clicking the lime pops up this list.
     tierTitle: "my soup tier list",
     tierBest: "mom's soup (the best and not rankable)",
+    // the key, shown under mom's soup as "0." in the same style as the list
+    tierKey: { soup: "soup", place: "restaurant (key)" },
     tier: [
       { soup: "mongolian hotpot", place: "yummi hotpot & tea (closed)" },
       { soup: "pho ga", place: "chopstix" },
@@ -40,15 +42,15 @@ window.SOUP_CONTENT = {
       { soup: "chicken, ginger, rice soup", place: "yale dining hall" },
       { soup: "tom yum soup", place: "new krungthai" },
       { soup: "rasam", place: "kovai cafe" },
-      { soup: "curry khowsa", place: "Kyusu Burmese Cuisine (closed)" },
+      { soup: "curry khowsa", place: "kyusu burmese cuisine (closed)" },
       { soup: "soup dumplings", place: "din tai fung" },
       { soup: "chicken corn soup", place: "ma's restaurant" },
       { soup: "tomato noodle", place: "yunnan rice noodle house" },
       { soup: "chicken tortilla soup", place: "baja fresh" },
       { soup: "pho chay", place: "mecha noodle bar" },
       { soup: "malatang", place: "mala town" },
-      { soup: "Chicken Vegetable Rice soup", place: "Eric's Deli Cafe" },
-      { soup: "Manchow soup", place: "red hot chili pepper" }
+      { soup: "chicken vegetable rice soup", place: "eric's deli cafe" },
+      { soup: "manchow soup", place: "red hot chili pepper" }
     ]
   },
 
@@ -80,7 +82,7 @@ window.SOUP_CONTENT = {
         { src: "assets/album/img-5289.jpg", w: 1400, h: 1050, caption: "yale dining hall", alt: "" },
         { src: "assets/album/img-5707.jpg", w: 1050, h: 1400, caption: "you guessed it... pho again", alt: "" },
         { src: "assets/album/img-7250.jpg", w: 1050, h: 1400, caption: "tom yum soup!", alt: "" },
-        { src: "assets/album/img-7223.jpg", w: 1050, h: 1400, caption: "revolving hotpot with kiana", alt: "" },
+        { src: "assets/album/img-7223.jpg", w: 1050, h: 1400, caption: "revolving hotpot with my favorite", alt: "" },
         { src: "assets/album/img-7340.jpg", w: 1400, h: 1050, caption: "the best pho of my life", alt: "" }
         ]
       },

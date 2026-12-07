@@ -430,6 +430,9 @@ body[data-mode="intro"] .obj { pointer-events: none; }
   background-position: calc(var(--o) * var(--hk) * -1) 0;
   mix-blend-mode: multiply;
 }
+/* her apostrophe and dash are drawn darker than the rest of her letters:
+   lighten them a bit */
+.hw .g.g-light { opacity: .55; }
 
 /* Underlines are her own wavy line (from "back to the table"). */
 .ink-btn, .ink-link, .thought-away, .thought-more, .skip {
@@ -493,14 +496,27 @@ body[data-mode="intro"] .obj { pointer-events: none; }
 .stir-btn { margin: .4em 0 1em; font-size: 24px; }
 
 /* the little bowl and the lime above "click me to stir" */
-.about-bowls { display: flex; align-items: flex-end; gap: 14px; margin: 1em 0 0; }
+/* "click me to stir", with the bowl and lime to its right. The top padding
+   leaves room for the little spoon, which pokes up out of the bowl. */
+.about-bowls {
+  display: flex; flex-wrap: wrap; align-items: flex-end; gap: 50px 18px; /* (row gap: room for the spoon when it wraps) */
+  margin: .4em 0 1em; padding-top: 44px;
+}
+.about-bowls .stir-btn { margin: 0 6px 14px 0; }
+.about-bowl .mini { transform-origin: 50% 85%; }
+/* the little spoon: hidden until a stir; its slot in the rim hides while it's in */
+.mini-spoon { opacity: 0; transition: opacity .35s ease; pointer-events: none; }
+.mini-spoon .spoon-lift { --lift: 60; }
+.about-bowl .mini.has-spoon .mini-spoon { opacity: 1; }
+.about-bowl .mini [data-piece="bowlUnderSpoon"] { transition: opacity .35s ease; }
+.about-bowl .mini.has-spoon [data-piece="bowlUnderSpoon"] { opacity: 0; }
 .pic-btn {
   display: block; padding: 0; margin: 0; border: 0; background: none;
   cursor: pointer; outline: none;
 }
 .pic-btn:focus-visible { outline: 2px dashed var(--ink-faint); outline-offset: 5px; }
 .pic-btn .mini { display: block; }
-.about-bowl:hover .mini { animation: slosh 1s ease-out; transform-origin: 50% 85%; }
+.about-bowl:hover .mini:not(.has-spoon) { animation: slosh 1s ease-out; }
 .about-lime { margin-bottom: 4px; }
 .about-lime:hover .mini { animation: wiggle .75s ease-in-out; }
 
@@ -531,6 +547,7 @@ body[data-mode="intro"] .obj { pointer-events: none; }
 }
 .tier-list li { break-inside: avoid; margin: 0 0 .45em; display: grid; grid-template-columns: 2em 1fr; }
 .tier-num { text-align: right; padding-right: .45em; }
+.tier-list.tier-key { columns: 1; margin-bottom: .5em; }
 .tier-place { color: var(--ink-soft); }
 .tier-close { position: absolute; top: 3vh; right: 4vw; font-size: 22px; }
 @media (max-width: 640px) {
