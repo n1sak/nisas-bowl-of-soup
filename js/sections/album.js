@@ -15,7 +15,7 @@
   const capOver = () => (single() ? 7 : 14);
   const CAP_PAD = 8;         // the label's padding, top and bottom together (matches .snap-cap)
 
-  let pages = [], book, leftSlot, rightSlot, counter, prevBtn, nextBtn, spread = 0, busy = false;
+  let pages = [], book, leftSlot, rightSlot, counter, prevBtn, nextBtn, prevArrow, nextArrow, spread = 0, busy = false;
   let pageW = 450, pageHpx = 440;   // one page, in css px
   let flat = [];                    // every photo in album order (for the big view)
 
@@ -317,6 +317,9 @@
     book.style.width = w + "px";
     book.style.height = h + "px";
     book.style.marginLeft = Math.round((col - w) / 2) + "px";
+    // the arrows sit in the space either side of the book (less on a phone)
+    const pad = (window.innerWidth - w) / 2;
+    book.style.setProperty("--side", Math.round(Math.max(18, Math.min(64, pad - 6))) + "px");
     book.style.setProperty("--cap-over", capOver() + "px");
     const pw = single() ? w : w / 2;
     if (Math.abs(pw - pageW) > 2 || Math.abs(h - pageHpx) > 2 || !pages.length) {
@@ -339,9 +342,7 @@
   }
 
   function updateControls() {
-    prevBtn.disabled = spread <= 0;
-    nextBtn.disabled = spread >= spreadCount() - 1;
-    counter.textContent = `${spread + 1} / ${spreadCount()}`;
+    updateControlsPending(spread);
   }
 
   // Turn a page: a leaf carrying the current page on its front and the next
@@ -397,8 +398,8 @@
     updateControlsPending(to);
   }
   function updateControlsPending(to) {
-    prevBtn.disabled = to <= 0;
-    nextBtn.disabled = to >= spreadCount() - 1;
+    prevBtn.disabled = prevArrow.disabled = to <= 0;
+    nextBtn.disabled = nextArrow.disabled = to >= spreadCount() - 1;
     counter.textContent = `${to + 1} / ${spreadCount()}`;
   }
 
@@ -415,6 +416,16 @@
     leftSlot = document.createElement("div"); leftSlot.className = "slot slot-left";
     rightSlot = document.createElement("div"); rightSlot.className = "slot slot-right";
     book.append(leftSlot, rightSlot);
+    // little arrows either side of the book (her handwritten < and >)
+    prevArrow = S.el("button", "page-arrow page-arrow-prev", "<");
+    nextArrow = S.el("button", "page-arrow page-arrow-next", ">");
+    [[prevArrow, C.prevLabel, -1], [nextArrow, C.nextLabel, 1]].forEach(([b, label, dir]) => {
+      b.type = "button";
+      b.setAttribute("aria-label", label);
+      b.addEventListener("pointerdown", (e) => e.stopPropagation());   // not the start of a swipe
+      b.addEventListener("click", () => turn(dir));
+    });
+    book.append(prevArrow, nextArrow);
     pane.appendChild(book);
 
     const nav = S.el("div", "album-nav");

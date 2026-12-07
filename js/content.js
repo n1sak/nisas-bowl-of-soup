@@ -18,10 +18,11 @@ window.SOUP_CONTENT = {
   about: {
     // A few sentences, in your voice. Each line is a paragraph. To make
     // words a link, write them as { text: "...", href: "..." } inside a list.
-    // { text: "...", tier: true } opens the soup tier list instead.
+    // { text: "...", tier: true } opens the soup tier list instead
+    // (around: ["(", ")"] puts brackets round it, kept on its line).
     intro: [
       "hi, i'm nisa! i'm studying cs+math at yale university, and i'm from the bay area! #ilovecalifornia",
-      ["fun fact: soup is my favorite food... yum! i'm a soupert - ", { text: "soup expert", tier: true }]
+      ["fun fact: soup is my favorite food... yum! i'm a soupert ", { text: "soup expert", tier: true, around: ["(", ")"] }]
     ],
     // The button under the intro: it stirs the bowl, then opens the photo album.
     stirPrompt: "click me to stir for a surprise",

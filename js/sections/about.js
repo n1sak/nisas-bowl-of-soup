@@ -25,7 +25,12 @@
           const b = S.el("button", "faint-link", part.text);
           b.type = "button";
           b.addEventListener("click", () => openTier(b));
-          para.appendChild(b);
+          if (part.around) {
+            // e.g. ( and ): kept on the same line as the words they hold
+            const keep = S.el("span", "keep-together");
+            keep.append(part.around[0], b, part.around[1]);
+            para.appendChild(keep);
+          } else para.appendChild(b);
           return;
         }
         const a = S.el("a", "ink-link", part.text);

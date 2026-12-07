@@ -468,6 +468,7 @@ body[data-mode="intro"] .obj { pointer-events: none; }
   opacity: .22; transition: opacity .25s;
 }
 .faint-link:hover::after { opacity: .5; }
+.keep-together { white-space: nowrap; }
 .faint-link:focus-visible { outline: 2px dashed var(--ink-faint); outline-offset: 5px; }
 .back { margin-bottom: 4vh; }
 /* the top one: only her little table, in the top-right corner, with a
@@ -610,6 +611,23 @@ body[data-mode="intro"] .obj { pointer-events: none; }
   background: url("../assets/drawings/wavy-line-vertical.png") center top / 11px 240px repeat-y;
 }
 .book.is-single::after { display: none; }
+/* her handwritten < and >, either side of the book, to turn the page.
+   --side (js/sections/album.js) is the room there is beside the book. */
+.page-arrow {
+  position: absolute; top: 50%; z-index: 6;
+  width: var(--side, 56px); height: 96px; translate: 0 -50%;
+  display: flex; align-items: center; justify-content: center;
+  padding: 0; margin: 0; border: 0; background: none; cursor: pointer;
+  font-size: calc(var(--side, 56px) * 1.05); color: var(--ink);
+  opacity: .85; transition: opacity .2s, translate .2s;
+}
+.page-arrow-prev { right: 100%; }
+.page-arrow-next { left: 100%; }
+.page-arrow:hover { opacity: 1; }
+.page-arrow-prev:hover { translate: -3px -50%; }
+.page-arrow-next:hover { translate: 3px -50%; }
+.page-arrow:disabled { visibility: hidden; }
+.page-arrow:focus-visible { outline: 2px dashed var(--ink-faint); outline-offset: 2px; }
 .slot-left { left: 0; }
 .slot-right { right: 0; }
 .book.is-single .slot-right { width: 100%; }
