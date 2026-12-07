@@ -71,6 +71,26 @@ window.SOUP_CONTENT = {
     numbered: false,
     groups: [
       {
+        title: "yale",
+        photos: [
+        { src: "assets/album/109-1937-3.jpg", w: 1400, h: 1050, caption: "fall fest", alt: "" },
+        { src: "assets/album/109-3729.jpg", w: 1400, h: 1050, caption: "THE GAME!", alt: "" },
+        { src: "assets/album/img-0982.jpg", w: 1400, h: 935, caption: "froco group", alt: "" },
+        { src: "assets/album/dsc07959-2.jpg", w: 1400, h: 933, caption: "Eid!", alt: "" },
+        { src: "assets/album/dsc09548.jpg", w: 1400, h: 933, caption: "touched the field", alt: "" },
+        { src: "assets/album/c0679.mp4", w: 1920, h: 1080, video: true, caption: "my favorite memory", alt: "" },
+        { src: "assets/album/img-1465.jpg", w: 1400, h: 1015, caption: "holiday dinner", alt: "" },
+        { src: "assets/album/c0686.mp4", w: 1920, h: 1080, video: true, caption: "what a feast?!", alt: "" },
+        { src: "assets/album/dsc00029.jpg", w: 1400, h: 933, caption: "snowball fight", alt: "" },
+        { src: "assets/album/dsc01439.jpg", w: 1400, h: 933, caption: "where's the ground?", alt: "" },
+        { src: "assets/album/screen-recording-2026-02-12-at-6-31-34-pm.mp4", w: 960, h: 544, video: true, caption: "curling!", alt: "" },
+        { src: "assets/album/dsc04708.jpg", w: 1400, h: 788, caption: "fdoc", alt: "" },
+        { src: "assets/album/img-7075.mp4", w: 1918, h: 1438, video: true, caption: "blue wave", alt: "" },
+        { src: "assets/album/dsc02052-2.jpg", w: 1400, h: 933, caption: "formal time!", alt: "" },
+        { src: "assets/album/img-0272.mp4", w: 2160, h: 3840, video: true, caption: "\"studying\" outside", alt: "" }
+        ]
+      },
+      {
         title: "soup",
         photos: [
         { src: "assets/album/img-6645-2.jpg", w: 1050, h: 1400, caption: "udon in london", alt: "" },
@@ -121,26 +141,6 @@ window.SOUP_CONTENT = {
         { src: "assets/album/san-jose.jpg", w: 1400, h: 933, caption: "san jose, california", alt: "" },
         { src: "assets/album/little-yosemite.jpg", w: 1400, h: 933, caption: "little yosemite, california", alt: "" },
         { src: "assets/album/c0560.mp4", w: 2740, h: 1540, video: true, big: true, caption: "backpacking the appalachian mountains!", alt: "" }
-        ]
-      },
-      {
-        title: "yale",
-        photos: [
-        { src: "assets/album/109-1937-3.jpg", w: 1400, h: 1050, caption: "fall fest", alt: "" },
-        { src: "assets/album/109-3729.jpg", w: 1400, h: 1050, caption: "THE GAME!", alt: "" },
-        { src: "assets/album/img-0982.jpg", w: 1400, h: 935, caption: "froco group", alt: "" },
-        { src: "assets/album/dsc07959-2.jpg", w: 1400, h: 933, caption: "Eid!", alt: "" },
-        { src: "assets/album/dsc09548.jpg", w: 1400, h: 933, caption: "touched the field", alt: "" },
-        { src: "assets/album/c0679.mp4", w: 1920, h: 1080, video: true, caption: "my favorite memory", alt: "" },
-        { src: "assets/album/img-1465.jpg", w: 1400, h: 1015, caption: "holiday dinner", alt: "" },
-        { src: "assets/album/c0686.mp4", w: 1920, h: 1080, video: true, caption: "what a feast?!", alt: "" },
-        { src: "assets/album/dsc00029.jpg", w: 1400, h: 933, caption: "snowball fight", alt: "" },
-        { src: "assets/album/dsc01439.jpg", w: 1400, h: 933, caption: "where's the ground?", alt: "" },
-        { src: "assets/album/screen-recording-2026-02-12-at-6-31-34-pm.mp4", w: 960, h: 544, video: true, caption: "curling!", alt: "" },
-        { src: "assets/album/dsc04708.jpg", w: 1400, h: 788, caption: "fdoc", alt: "" },
-        { src: "assets/album/img-7075.mp4", w: 1918, h: 1438, video: true, caption: "blue wave", alt: "" },
-        { src: "assets/album/dsc02052-2.jpg", w: 1400, h: 933, caption: "formal time!", alt: "" },
-        { src: "assets/album/img-0272.mp4", w: 2160, h: 3840, video: true, caption: "\"studying\" outside", alt: "" }
         ]
       },
       {
