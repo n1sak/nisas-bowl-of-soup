@@ -290,7 +290,18 @@
   const spreadCount = () => Math.max(1, Math.ceil(pages.length / perSpread()));
   const pageAt = (i) => pages[i] || null;
 
-  function fill(slot, page) { slot.innerHTML = ""; slot.appendChild(renderPage(page)); }
+  function fill(slot, page) { slot.innerHTML = ""; slot.appendChild(renderPage(page)); fitCaps(slot); }
+
+  // A word too long for its label (e.g. "transportation" on a phone) would
+  // spill out of it: write that label a little smaller until it fits. Done
+  // in the next frame, once her letters are in.
+  function fitCaps(root) {
+    requestAnimationFrame(() => root.querySelectorAll(".snap-cap").forEach((c) => {
+      let f = CAP_FONT;
+      c.style.fontSize = "";
+      while (c.scrollWidth > c.clientWidth + 1 && f > 11) { f -= 0.5; c.style.fontSize = f + "px"; }
+    }));
+  }
 
   // The book is a book: two pages, each 3 wide by 4 tall, side by side
   // (one at a time on a phone). It's made as big as the screen allows; its
@@ -385,6 +396,7 @@
       frames = [0, 95, 180];
     }
     book.appendChild(leaf);
+    fitCaps(leaf);
     leaf.animate([
       { transform: `rotateY(${frames[0]}deg)` },
       { transform: `rotateY(${frames[1]}deg)`, offset: 0.55 },
