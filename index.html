@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nisa's Bowl of Soup</title>
+  <meta name="description" content="Nisa's bowl of soup: a hand-drawn table where everything is a little piece of Nisa.">
+  <meta name="color-scheme" content="light">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/originals/welcome.jpg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-loading" data-mode="loading">
+  <a class="skip" href="#table">skip to the table</a>
+
+  <main id="table">
+    <h1 class="sr-only">Nisa's bowl of soup</h1>
+
+    <!-- The whole illustrated table is built from Nisa's drawings in js/scene.js -->
+    <div id="stage" class="stage scrubbing" aria-label="a table with a bowl of soup, a spoon, sriracha, soy sauce, chilies and limes"></div>
+
+    <!-- Sections open here, on the blank page beside the object you picked. -->
+    <section id="room" class="room" role="dialog" aria-modal="true" aria-labelledby="room-title" hidden>
+      <div class="room-scroll">
+        <button type="button" class="back ink-btn"></button>
+        <div class="room-body"></div>
+        <button type="button" class="back-end ink-btn"></button>
+      </div>
+    </section>
+  </main>
+
+  <noscript>
+    <p class="noscript">This little soup shop needs JavaScript to set the table. Turn it on and come back for a bowl.</p>
+  </noscript>
+
+  <script src="js/content.js"></script>
+  <script src="js/drawings.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/motion.js"></script>
+  <script src="js/handwriting-data.js"></script>
+  <script src="js/handwriting.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/intro.js"></script>
+  <script src="js/rooms.js"></script>
+  <script src="js/sections/about.js"></script>
+  <script src="js/sections/album.js"></script>
+  <script src="js/sections/thoughts.js"></script>
+  <script src="js/sections/projects.js"></script>
+  <script src="js/sections/contact.js"></script>
+  <script src="js/sections/kitchen-art.js"></script>
+  <script src="js/splash.js"></script>
+  <script src="js/sections/secret.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

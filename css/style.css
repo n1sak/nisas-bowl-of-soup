@@ -1,0 +1,921 @@
+/* ==========================================================================
+   NISA'S BOWL OF SOUP — styles
+   A blank sketchbook page. Every picture on it is one of Nisa's drawings
+   (except the soup maker's extra toppings and the little surprise chili, js/sections/kitchen-art.js);
+   this file only places, layers and moves them.
+   ========================================================================== */
+
+:root {
+  --paper: #ffffff;
+  --ink: #474747;        /* body text: graphite */
+  --ink-soft: #666666;   /* notes */
+  --ink-faint: #8c8c8c;  /* placeholders, dashes */
+  --font: "Gaegu", "Comic Neue", "Segoe Print", "Bradley Hand", cursive;
+
+  /* The stage is a fixed-size drawing (stage units) scaled to fit. */
+  --sw: 1600;
+  --sh: 1000;
+  --u: min(calc(100vw / var(--sw)), calc(100vh / var(--sh)));
+}
+@supports (height: 100dvh) {
+  :root { --u: min(calc(100vw / var(--sw)), calc(100dvh / var(--sh))); }
+}
+@media (max-aspect-ratio: 11/10) {
+  :root { --sw: 1000; --sh: 1900; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 20px;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: none; }
+button { font: inherit; color: inherit; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; margin: -1px;
+}
+.skip {
+  position: fixed; left: 16px; top: -80px; z-index: 20;
+  font-size: 20px; color: var(--ink); background-color: var(--paper);
+  padding: 6px 4px;
+}
+.skip:focus { top: 12px; }
+
+.noscript { padding: 10vh 8vw; font-size: 24px; }
+
+/* ---- the stage ---------------------------------------------------------- */
+
+.stage {
+  position: fixed;
+  left: 50%;
+  /* --scroll: the page under the lifted table has been scrolled this far,
+     so the table goes up with it (js/rooms.js) */
+  top: calc(50% - var(--scroll, 0px));
+  width: calc(var(--sw) * var(--u));
+  height: calc(var(--sh) * var(--u));
+  /* --ly / --ls: lifted to the top of the screen while a section is open
+     underneath (js/rooms.js) */
+  translate: -50% calc(-50% + var(--ly, 0px));
+  scale: var(--ls, 1);
+  isolation: isolate;
+  transition: opacity .4s, translate 1.1s cubic-bezier(.3, .1, .15, 1), scale 1.1s cubic-bezier(.3, .1, .15, 1);
+}
+.stage.no-ease { transition: opacity .4s; }
+.stage.scroll-ease { transition: opacity .4s, top .6s ease, translate 1.1s cubic-bezier(.3, .1, .15, 1), scale 1.1s cubic-bezier(.3, .1, .15, 1); }
+body.is-loading .stage { opacity: 0; }
+.stage.is-fading { opacity: 0; }
+
+/* A group = one drawing placed at one scale. --k is "css px per drawing px". */
+.grp {
+  position: absolute;
+  left: calc(var(--gx) * var(--u));
+  top: calc(var(--gy) * var(--u));
+  --k: calc(var(--u) * var(--s));
+  width: calc(var(--fw) * var(--k));
+  height: calc(var(--fh) * var(--k));
+  transform-origin: 0 0;
+  transform: translate(calc(var(--tx, 0) * var(--u)), calc(var(--ty, 0) * var(--u))) scale(var(--ts, 1));
+  pointer-events: none;
+  mix-blend-mode: multiply; /* white paper in the drawings melts into the page */
+}
+
+/* A piece = a window onto part of a drawing. The image itself is untouched. */
+.piece {
+  position: absolute;
+  left: calc(var(--x) * var(--k));
+  top: calc(var(--y) * var(--k));
+  width: calc(var(--w) * var(--k));
+  height: calc(var(--h) * var(--k));
+  overflow: hidden;
+  margin: 0; padding: 0; border: 0; background: none;
+  mix-blend-mode: multiply;
+}
+.piece img {
+  position: absolute;
+  left: calc(var(--x) * var(--k) * -1);
+  top: calc(var(--y) * var(--k) * -1);
+  width: calc(var(--fw) * var(--k));
+  height: calc(var(--fh) * var(--k));
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
+}
+.piece-layer { position: absolute; inset: 0; display: block; }
+
+/* ---- writing in (the opening) ------------------------------------------- */
+
+.write {
+  -webkit-mask-image: linear-gradient(90deg, #000 44%, transparent 56%);
+          mask-image: linear-gradient(90deg, #000 44%, transparent 56%);
+  -webkit-mask-size: 230% 100%;
+          mask-size: 230% 100%;
+  -webkit-mask-repeat: no-repeat;
+          mask-repeat: no-repeat;
+  -webkit-mask-position: 100% 0;
+          mask-position: 100% 0;
+}
+.write.is-writing { animation: write var(--dur, 1200ms) linear forwards; }
+.write.is-written { -webkit-mask-image: none; mask-image: none; }
+@keyframes write {
+  /* uneven, like a hand pausing between letters */
+  0%   { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+  18%  { -webkit-mask-position: 80% 0;  mask-position: 80% 0; }
+  27%  { -webkit-mask-position: 74% 0;  mask-position: 74% 0; }
+  52%  { -webkit-mask-position: 46% 0;  mask-position: 46% 0; }
+  60%  { -webkit-mask-position: 41% 0;  mask-position: 41% 0; }
+  100% { -webkit-mask-position: 0% 0;   mask-position: 0% 0; }
+}
+
+.heart { opacity: 0; pointer-events: auto; cursor: pointer; }
+.heart.is-in { opacity: 1; }
+.heart.is-gone { opacity: 0; transition: opacity .15s; }
+.heart.heart-in { animation: heart-in .8s cubic-bezier(.3, .7, .4, 1.4) both; }
+.heart.heart-return { animation: heart-return .7s cubic-bezier(.3, .7, .4, 1.5) both; }
+.heart.landed { animation: heart-return .6s ease both; }
+@keyframes heart-in {
+  0%   { opacity: 0; translate: 0 -70%; scale: .5; rotate: -12deg; }
+  60%  { opacity: 1; translate: 0 6%; scale: 1.08; rotate: 4deg; }
+  100% { opacity: 1; translate: 0 0; scale: 1; rotate: 0deg; }
+}
+@keyframes heart-return {
+  0% { opacity: 0; scale: .2; }
+  70% { opacity: 1; scale: 1.15; }
+  100% { opacity: 1; scale: 1; }
+}
+.logo-hit { pointer-events: none; cursor: pointer; mix-blend-mode: normal; }
+body[data-mode="table"] .logo-hit { pointer-events: auto; }
+
+/* "scroll down!" under the opening bowl, in her letters, bobbing gently. */
+.scroll-hint {
+  position: absolute; z-index: 2;
+  left: calc(var(--hx) * var(--u)); top: calc(var(--hy) * var(--u));
+  font-size: calc(var(--hs) * var(--u));
+  translate: -50% 0;
+  white-space: nowrap; pointer-events: none;
+  opacity: 0; transition: opacity .5s;
+  mix-blend-mode: multiply;   /* moving makes it a layer: keep the paper see-through */
+}
+.scroll-hint.is-in { opacity: .55; animation: hint-bounce 2.2s ease-in-out infinite; }
+@keyframes hint-bounce {
+  0%, 40%, 100% { translate: -50% 0; }
+  15% { translate: -50% calc(var(--u) * -14); }
+  27% { translate: -50% 0; }
+  34% { translate: -50% calc(var(--u) * -5); }
+}
+
+/* "click me" by the spoon (inside the bowl group, so it sits by the spoon
+   wherever the bowl is). Bowl-drawing units, scaled by --k. */
+.spoon-hint {
+  position: absolute; pointer-events: none; left: 0; top: 0; width: 0; height: 0;
+  opacity: 0; transition: opacity .6s;
+  mix-blend-mode: multiply;
+}
+body[data-mode="table"]:not([data-room]) .spoon-hint { opacity: .7; animation: hint-nudge 2.6s ease-in-out infinite; }
+/* the letters ride along the top of the arrow's curve (placed one by one
+   in scene.js) */
+.spoon-hint-words { position: absolute; left: 0; top: 0; font-size: calc(var(--hf, 56) * var(--k)); }
+.spoon-hint-words .g { position: absolute; }
+.spoon-hint-arrow {
+  position: absolute; max-width: none;
+  left: calc(var(--ax) * var(--k)); top: calc(var(--ay) * var(--k));
+  width: calc(var(--as) * var(--k)); height: calc(var(--as) * var(--k));
+  mix-blend-mode: multiply;
+}
+@keyframes hint-nudge {
+  0%, 60%, 100% { translate: 0 0; }
+  30% { translate: calc(8 * var(--k)) calc(8 * var(--k)); }
+}
+
+/* ---- steam -------------------------------------------------------------- */
+
+/* The opening bowl flips between Nisa's two steam drawings. */
+.grp-plain:not([data-frame="b"]) .plain-steam[data-frame="b"],
+.grp-plain[data-frame="b"] .plain-steam[data-frame="a"] { visibility: hidden; }
+.plain-steam .boil {
+  transform: translate(calc(var(--jx, 0) * var(--k)), calc(var(--jy, 0) * var(--k)));
+}
+
+/* Nisa's soup: the steam above the rim drifts and sways. */
+.bowl-steam {
+  -webkit-mask-image: linear-gradient(to top, transparent 0, #000 18%);
+          mask-image: linear-gradient(to top, transparent 0, #000 18%);
+  transform-origin: 50% 100%;
+}
+.grp-bowl[data-frame="0"] .bowl-steam:not([data-frame="0"]),
+.grp-bowl[data-frame="1"] .bowl-steam:not([data-frame="1"]),
+.grp-bowl[data-frame="2"] .bowl-steam:not([data-frame="2"]),
+.grp-bowl[data-frame="3"] .bowl-steam:not([data-frame="3"]),
+.grp-bowl[data-frame="4"] .bowl-steam:not([data-frame="4"]) { visibility: hidden; }
+.steam-blow {
+  transform-origin: 50% 100%;
+  transform: translateX(calc(var(--blow, 0) * var(--k) * 2.2)) skewX(calc(var(--blow, 0) * -1.1deg));
+}
+.steam-sway {
+  transform-origin: 50% 100%;
+  animation: sway 6.5s ease-in-out infinite;
+}
+@keyframes sway {
+  0%   { transform: skewX(0deg) scaleY(1); }
+  22%  { transform: skewX(1.5deg) scaleY(1.018); }
+  47%  { transform: skewX(-.6deg) scaleY(.994); }
+  71%  { transform: skewX(-1.7deg) scaleY(1.022); }
+  100% { transform: skewX(0deg) scaleY(1); }
+}
+.bowl-steam.puff { animation: puff 1.3s ease-out; }
+@keyframes puff {
+  0%   { transform: translateY(0) scaleY(1); }
+  35%  { transform: translateY(calc(var(--k) * -26)) scaleY(1.08); }
+  100% { transform: translateY(0) scaleY(1); }
+}
+
+.bowl-base { pointer-events: auto; cursor: pointer; }
+body[data-mode="intro"] .bowl-base { pointer-events: none; }
+
+/* ---- the things on the table -------------------------------------------- */
+
+.obj {
+  pointer-events: auto;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  translate: calc((var(--fx, 0) + var(--slide, 0)) * var(--u)) calc((var(--fy, 0) + var(--drop, 0)) * var(--u));
+  scale: var(--fs, 1);
+  transform-origin: 50% 100%;
+  outline: none;
+}
+body[data-mode="intro"] .obj { pointer-events: none; }
+.condiment:focus-visible { outline: 2px dashed var(--ink-faint); outline-offset: 4px; }
+
+.stage:not(.scrubbing):not(.no-ease) .obj {
+  transition: translate 1.15s cubic-bezier(.3, .1, .15, 1), scale 1.15s cubic-bezier(.3, .1, .15, 1), opacity .55s;
+}
+.stage:not(.scrubbing):not(.no-ease) .grp {
+  transition: transform 1.15s cubic-bezier(.3, .1, .15, 1), opacity .55s;
+}
+
+.spoon { animation: spoon-idle 7s ease-in-out infinite; }
+/* The spoon slides in and out along its own handle (--lift, in drawing px).
+   Its window stops at the soup, so the scoop disappears into it. */
+.spoon-lift {
+  transform: translate(calc(var(--lift, 0) * var(--k) * -0.333), calc(var(--lift, 0) * var(--k) * -0.943));
+}
+.stage:not(.scrubbing) .spoon-lift { transition: transform 1.15s cubic-bezier(.3, .1, .15, 1); }
+/* In "about me" the spoon is lifted a little way out of the soup. */
+.grp-bowl.is-featured .spoon { --lift: 150 !important; cursor: grab; touch-action: none; }
+/* While it's being stirred, the spoon follows the hand (js/sections/about.js). */
+.spoon.is-stirring { animation: none !important; cursor: grabbing; will-change: rotate; }
+.spoon.is-stirring .spoon-lift { will-change: translate; }
+@keyframes spoon-idle {
+  0%, 100% { rotate: 0deg; }
+  40% { rotate: -1.2deg; }
+  70% { rotate: .8deg; }
+}
+
+/* lifted over the soup to pour: it turns about its middle, above the bowl */
+.obj.is-pouring { transform-origin: 50% 50%; z-index: 3; }
+.obj.wiggle  { animation: wiggle .95s ease-in-out; }
+.obj.hop     { animation: hop .9s cubic-bezier(.3, .6, .4, 1); }
+.obj.landed  { animation: landed .7s ease-out; }
+.obj.squeeze { animation: squeeze .55s ease-in-out; }
+.obj.pour    { animation: pour 2s cubic-bezier(.45, .05, .3, 1); }
+.obj.drip    { animation: drip-tilt .8s ease-in-out; }
+.obj.tumble  { animation: tumble 1.15s ease-in-out; }
+.obj.stir    { animation: stir 1.2s ease-in-out; }
+.obj.is-squeezing {
+  scale: calc(var(--fs, 1) * 1.05) calc(var(--fs, 1) * .9);
+  transition: scale .6s ease-out !important;
+}
+
+@keyframes wiggle {
+  0%, 100% { rotate: 0deg; }
+  22% { rotate: -4deg; }
+  48% { rotate: 3deg; }
+  72% { rotate: -1.4deg; }
+}
+@keyframes hop {
+  0%, 100% { translate: calc(var(--fx, 0) * var(--u)) calc((var(--fy, 0) + var(--drop, 0)) * var(--u)); rotate: 0deg; }
+  35% { translate: calc(var(--fx, 0) * var(--u)) calc((var(--fy, 0) - 12) * var(--u)); rotate: -2deg; }
+  65% { translate: calc(var(--fx, 0) * var(--u)) calc((var(--fy, 0) + 1) * var(--u)); rotate: 1deg; }
+}
+@keyframes landed {
+  0%   { scale: calc(var(--fs, 1) * 1.03) calc(var(--fs, 1) * .94); }
+  45%  { scale: calc(var(--fs, 1) * .98) calc(var(--fs, 1) * 1.03); rotate: 1.5deg; }
+  100% { scale: var(--fs, 1); rotate: 0deg; }
+}
+@keyframes squeeze {
+  0%, 100% { scale: var(--fs, 1); }
+  30% { scale: calc(var(--fs, 1) * 1.06) calc(var(--fs, 1) * .9); }
+  60% { scale: calc(var(--fs, 1) * .97) calc(var(--fs, 1) * 1.04); }
+}
+@keyframes pour {
+  0%, 100% { rotate: 0deg; }
+  30%, 62% { rotate: -34deg; }
+  45% { rotate: -38deg; }
+}
+@keyframes drip-tilt {
+  0%, 100% { rotate: 0deg; }
+  40% { rotate: -14deg; }
+}
+@keyframes tumble {
+  0%, 100% { rotate: 0deg; translate: calc(var(--fx, 0) * var(--u)) calc(var(--fy, 0) * var(--u)); }
+  25% { rotate: 6deg; translate: calc(var(--fx, 0) * var(--u)) calc((var(--fy, 0) - 10) * var(--u)); }
+  50% { rotate: -5deg; }
+  75% { rotate: 2.5deg; }
+}
+@keyframes stir {
+  0%, 100% { rotate: 0deg; }
+  18% { rotate: 7deg; }
+  40% { rotate: -6deg; }
+  62% { rotate: 5deg; }
+  82% { rotate: -2.5deg; }
+}
+
+/* the soup sloshes when something lands on the table (or in the bowl) */
+.grp-bowl.slosh { transform-origin: 46% 80%; animation: slosh 1s ease-out; }
+@keyframes slosh {
+  0%, 100% { rotate: 0deg; }
+  20% { rotate: 1.6deg; }
+  45% { rotate: -1.2deg; }
+  70% { rotate: .5deg; }
+}
+
+/* the table line fades into the paper where it meets the bowl */
+.table-line { pointer-events: none; }
+
+/* ---- a section open under the table: the lettering in the corner steps
+   away (the table itself stays, lifted) ----------------------------------- */
+.stage.room-below .grp-logo { opacity: 0 !important; pointer-events: none; }
+
+/* ---- the secret kitchen (its own page): the table steps away ------------- */
+
+.stage.room-open .grp-logo,
+.stage.room-open .grp-plain,
+.stage.room-open .grp-bowl:not(.is-featured),
+.stage.room-open .table-line { opacity: 0 !important; pointer-events: none; }
+.stage.room-open .obj.condiment:not(.is-featured) { opacity: 0 !important; pointer-events: none; }
+.stage.room-open .grp-bowl:not(.is-featured) * { pointer-events: none; }
+.table-line { transition: opacity .5s; }
+
+/* "slurp slurp slurp", from Nisa's drawing: each word rises and fades in turn. */
+.grp-slurp { z-index: 5; transition: opacity .3s; }
+.grp-slurp.is-leaving { opacity: 0; }
+.grp-slurp .slurp { opacity: 0; animation: float-up 1.9s ease-out var(--delay, 0ms) both; }
+@keyframes float-up {
+  0% { opacity: 0; translate: 0 calc(var(--u) * 14); }
+  25% { opacity: 1; }
+  65% { opacity: 1; }
+  100% { opacity: 0; translate: 0 calc(var(--u) * -40); }
+}
+
+.fly { position: fixed; z-index: 30; overflow: hidden; pointer-events: none; mix-blend-mode: multiply; }
+
+/* ---- rooms (the sections) ----------------------------------------------- */
+
+.room {
+  position: fixed; inset: 0; z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .65s ease;
+}
+.room.is-open { opacity: 1; }
+/* The page starts just under the lifted table (--panel-top, from
+   js/rooms.js) and scrolls as one with it. The scroller itself lets clicks
+   through, so the little table above stays pressable. */
+.room-scroll {
+  position: absolute; inset: 0;
+  overflow-y: auto; overflow-x: hidden;
+  overscroll-behavior: contain;
+  padding: calc(var(--panel-top, 0px) + 2vh) 7vw 10vh;
+  pointer-events: none;
+  -webkit-overflow-scrolling: touch;
+}
+.room-scroll > * { pointer-events: auto; }
+.room-body { max-width: 900px; margin-left: auto; margin-right: auto; }
+.room .back-end { display: block; width: 100%; max-width: 900px; margin-left: auto; margin-right: auto; }
+.room:not(.is-open) .pane { translate: 0 14px; }
+.pane { transition: translate .6s ease-out; }
+
+.room-title {
+  font-size: clamp(32px, 3vw, 46px);
+  font-weight: 700;
+  margin: .1em 0 .45em;
+  rotate: -1.5deg;
+  width: fit-content;
+  outline: none;
+}
+.lede { font-size: 23px; line-height: 1.38; margin: 0 0 .7em; max-width: 32em; }
+.aside { font-size: 20px; color: var(--ink-soft); }
+
+/* Nisa's letters (js/handwriting.js). Each .g is one character: a window
+   onto her alphabet strip, sized from the text's font size so headings,
+   buttons and captions keep their sizes. */
+.hw { --hk: calc(1.2em / 144); }
+.hw-ink { user-select: none; -webkit-user-select: none; }
+.hw-word { white-space: nowrap; }
+.hw .g {
+  display: inline-block;
+  width: calc(var(--w) * var(--hk));
+  height: calc(144 * var(--hk));
+  vertical-align: calc(-32 * var(--hk));   /* her baseline on the text's baseline */
+  background: url("../assets/drawings/handwriting.png") no-repeat;
+  background-size: calc(var(--strip-w, 6329) * var(--hk)) 100%;
+  background-position: calc(var(--o) * var(--hk) * -1) 0;
+  mix-blend-mode: multiply;
+}
+
+/* Underlines are her own wavy line (from "back to the table"). */
+.ink-btn, .ink-link, .thought-away, .thought-more, .skip {
+  text-decoration: none;
+  background-image: url("../assets/drawings/wavy-line.png");
+  background-position: left bottom; background-size: 100% .3em; background-repeat: no-repeat;
+  padding-bottom: .32em;
+}
+.ink-btn:hover, .ink-link:hover, .thought-head:hover .thought-more, .thought-away:hover {
+  /* the same line twice, multiplied: darker on hover */
+  background-image: url("../assets/drawings/wavy-line.png"), url("../assets/drawings/wavy-line.png");
+  background-blend-mode: multiply;
+}
+.ink-btn {
+  background-color: transparent; border: 0; margin: 0; padding-top: 6px; padding-left: 0; padding-right: 0;
+  font-size: 22px; color: var(--ink); cursor: pointer; text-align: left;
+}
+.ink-btn:disabled { opacity: .35; cursor: default; }
+.ink-btn:focus-visible, .ink-link:focus-visible, .thought-head:focus-visible {
+  outline: 2px dashed var(--ink-faint); outline-offset: 5px;
+}
+.ink-link { color: var(--ink); }
+.back { margin-bottom: 4vh; }
+/* the top one: only her little table, in the top-right corner, with a
+   short wavy underline so it reads as something to press */
+.ink-btn.has-hand.back-icon {
+  /* (in the page, so it scrolls away with everything else) */
+  position: absolute; top: 46px; right: 44px; left: auto; z-index: 6; margin: 0;
+  padding: 2px 3px 9px;
+  background: url("../assets/drawings/wavy-line.png") left bottom / auto 8px repeat-x;
+  mix-blend-mode: multiply;
+}
+.ink-btn.has-hand.back-icon:hover {
+  background-image: url("../assets/drawings/wavy-line.png"), url("../assets/drawings/wavy-line.png");
+  background-blend-mode: multiply;
+}
+.ink-btn.has-hand.back-icon:hover .hand { translate: -4px 0; }
+.hand.hand-backTable { --k: .5px; }   /* (after .hand, so it wins) */
+.back-end { margin-top: 6vh; }
+
+/* Nisa's handwriting standing in for typed words (titles, "back to the table").
+   --k sets the size: css px per drawing px. */
+.hand {
+  position: relative; left: auto; top: auto;
+  display: block;
+  --k: min(.27px, calc(86vw / 1545));
+}
+.hand-backLabel { --k: min(.19px, calc(70vw / 1252)); }
+.room-title.has-hand { margin: 0 0 3vh; rotate: none; font-size: inherit; }
+.ink-btn.has-hand { padding: 4px 0; background: none; }
+.ink-btn.has-hand .hand { transition: translate .25s ease; }
+.ink-btn.has-hand:hover .hand { translate: -6px 0; }
+
+/* Content that still needs Nisa's real words */
+.is-placeholder { color: var(--ink-faint); }
+.is-placeholder .hw-ink { opacity: .55; }
+/* softer lines (dates, page numbers, side notes) */
+.aside .hw-ink, .thought-date .hw-ink { opacity: .8; }
+
+/* -- about */
+.stir-btn { margin: .4em 0 1em; font-size: 24px; }
+
+/* -- photo album */
+/* the title and its note share a line, to leave the book more room */
+.album-head { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 1.2em; }
+.album-head .room-title { margin-bottom: .1em; }
+.album-head .lede { margin: 0; }
+/* sized in js/sections/album.js so the whole book, and the buttons under
+   it, fit on the screen */
+.book {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  perspective: 1800px;
+  margin: 2vh auto 2vh;
+  touch-action: pan-y;
+  user-select: none;
+}
+.book.is-single { aspect-ratio: 3 / 4; }
+.book[style*="height"] { aspect-ratio: auto; }
+.slot { position: absolute; top: 0; bottom: 0; width: 50%; }
+/* each page keeps its photos, numbers and labels to itself, so a page being
+   turned passes over all of them */
+.slot, .leaf-face { isolation: isolate; }
+/* The book's edges and its spine, drawn with Nisa's wavy line. */
+.book::before, .book::after {
+  content: ""; position: absolute; pointer-events: none; z-index: 3;
+  mix-blend-mode: multiply; opacity: .55;
+}
+.book::before {
+  inset: 0; --wv: 11px;
+  background-image:
+    url("../assets/drawings/wavy-line.png"), url("../assets/drawings/wavy-line.png"),
+    url("../assets/drawings/wavy-line-vertical.png"), url("../assets/drawings/wavy-line-vertical.png");
+  background-position: left top, left bottom, left top, right top;
+  background-size: 240px var(--wv), 240px var(--wv), var(--wv) 240px, var(--wv) 240px;
+  background-repeat: round no-repeat, round no-repeat, no-repeat round, no-repeat round;
+}
+.book::after {
+  top: 0; bottom: 0; left: calc(50% - 5px); width: 11px;
+  background: url("../assets/drawings/wavy-line-vertical.png") center top / 11px 240px repeat-y;
+}
+.book.is-single::after { display: none; }
+.slot-left { left: 0; }
+.slot-right { right: 0; }
+.book.is-single .slot-right { width: 100%; }
+.book.is-single .slot-left { display: none; }
+.album-page { position: absolute; inset: 0; }
+.snap {
+  position: absolute;
+  left: var(--sx); top: var(--sy); width: var(--sw);
+  margin: 0;
+  rotate: var(--sr);
+}
+.snap img, .snap video {
+  display: block; width: 100%; height: auto; aspect-ratio: var(--ar, 4 / 3);
+  object-fit: contain; pointer-events: none;
+  box-shadow: 0 1px 2px rgb(0 0 0 / .14), 0 2px 8px rgb(0 0 0 / .08);
+}
+.snap { cursor: zoom-in; outline: none; transition: scale .25s ease; }
+.snap:hover, .snap:focus-visible { z-index: 50 !important; scale: 1.03; }
+.snap:focus-visible { outline: 2px dashed var(--ink-soft); outline-offset: 4px; }
+/* a caption is written on the page just under its photo */
+.snap-cap {
+  position: absolute; z-index: 55; translate: -50% 0; margin-top: 6px; pointer-events: none;
+  width: max-content;
+  font-size: 14px; line-height: 1.1; text-align: center;
+  color: var(--ink);
+  rotate: var(--cr);
+}
+/* each group's name, written at the top of its first page */
+.album-page-title {
+  position: absolute; left: 7%; top: 18px; margin: 0;
+  font-size: 30px; font-weight: 700; line-height: 1.2; rotate: -1.5deg;
+}
+
+/* the big view of one photo */
+.lightbox {
+  position: fixed; inset: 0; z-index: 40;
+  display: grid; place-items: center;
+  background: rgb(255 255 255 / .96);
+  pointer-events: auto;
+  opacity: 0; transition: opacity .3s ease;
+  cursor: zoom-out;
+}
+.lightbox[hidden] { display: none; }
+.lightbox.is-open { opacity: 1; }
+.lb-fig { margin: 0; display: grid; justify-items: center; gap: .6em; }
+.lb-media { cursor: default; }
+.lb-media img, .lb-media video {
+  display: block;
+  max-width: 86vw; max-height: 78vh;
+  width: auto; height: auto;
+  aspect-ratio: var(--ar);
+}
+.lb-cap { font-size: 24px; text-align: center; }
+.lb-close { position: absolute; top: 3vh; right: 4vw; font-size: 22px; }
+.lb-prev, .lb-next { position: absolute; top: 50%; translate: 0 -50%; font-size: 22px; }
+.lb-prev { left: 2.5vw; }
+.lb-next { right: 2.5vw; }
+/* the temporary numbers, for picking which ones to take out */
+.snap-num {
+  position: absolute; z-index: 60; translate: -6px -10px; pointer-events: none;
+  min-width: 1.5em; padding: 0 .25em;
+  font-size: 17px; line-height: 1.3; text-align: center;
+  background: var(--paper); color: var(--ink);
+  border-radius: 40% 55% 45% 50%;
+  box-shadow: 0 0 0 1px var(--ink-soft);
+}
+.snap-placeholder {
+  position: relative;
+  aspect-ratio: var(--ar, 4 / 3);
+  display: grid; place-items: center;
+  font-size: 18px;
+  text-decoration: none;
+}
+/* framed with Nisa's wavy line, like the game, kept faint like the words */
+.snap-placeholder::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  --wv: 11px;
+  background-image:
+    url("../assets/drawings/wavy-line.png"), url("../assets/drawings/wavy-line.png"),
+    url("../assets/drawings/wavy-line-vertical.png"), url("../assets/drawings/wavy-line-vertical.png");
+  background-position: left top, left bottom, left top, right top;
+  background-size: 240px var(--wv), 240px var(--wv), var(--wv) 240px, var(--wv) 240px;
+  background-repeat: round no-repeat, round no-repeat, no-repeat round, no-repeat round;
+  mix-blend-mode: multiply;
+  opacity: .5;
+}
+.leaf { position: absolute; top: 0; bottom: 0; transform-style: preserve-3d; z-index: 2; }
+.leaf-fwd { left: 50%; width: 50%; transform-origin: left center; }
+.leaf-back { left: 0; width: 50%; transform-origin: right center; }
+.leaf-single { left: 0; width: 100%; transform-origin: left center; }
+.leaf-face {
+  position: absolute; inset: 0;
+  background: var(--paper);
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+}
+.leaf-back-face { transform: rotateY(180deg); }
+.album-nav { display: flex; align-items: baseline; justify-content: center; gap: 1.4em; flex-wrap: wrap; }
+.page-count { font-size: 20px; color: var(--ink-soft); }
+
+/* -- thoughts */
+.thoughts, .projects { list-style: none; padding: 0; margin: 1.4em 0 0; }
+.thought { margin: 0 0 2.2em; }
+.thought-head {
+  display: block; text-align: left; background: none; border: 0; padding: 0;
+  cursor: pointer; color: inherit; text-decoration: none;
+}
+.thought-title { display: block; font-size: 30px; font-weight: 700; line-height: 1.1; }
+.thought-date { display: block; font-size: 18px; color: var(--ink-soft); margin: .15em 0 .3em; }
+.thought-excerpt { display: block; font-size: 22px; line-height: 1.35; }
+.thought-away, .thought-more { display: inline-block; margin-top: .3em; font-size: 20px; }
+.thought-body { padding-top: .6em; max-width: 32em; }
+.thought-body p { font-size: 22px; line-height: 1.5; margin: 0 0 .8em; }
+.thought-body:not([hidden]) {
+  animation: ink-spread 1s ease-out both;
+  -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 60%);
+          mask-image: linear-gradient(to bottom, #000 40%, transparent 60%);
+  -webkit-mask-size: 100% 260%; mask-size: 100% 260%;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-position: 0 0; mask-position: 0 0;
+}
+@keyframes ink-spread {
+  from { -webkit-mask-position: 0 100%; mask-position: 0 100%; }
+  to   { -webkit-mask-position: 0 0;    mask-position: 0 0; }
+}
+
+/* -- projects: names, with details that open underneath */
+.projects { margin: 1.4em 0 0; }
+.project { margin: 0 0 1.6em; }
+.project-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: .2em 1em; }
+.project-name {
+  background: none; border: 0; padding: .1em 0; margin: 0;
+  font-size: 30px; line-height: 1.15; text-align: left; cursor: pointer;
+  transition: translate .25s ease;
+}
+/* her pencil as drawn, a touch lighter; on hover (or while open) each
+   letter is drawn twice, multiplied, so it reads darker */
+.project-name .hw-ink { opacity: .6; transition: opacity .2s; }
+.project-name:hover .hw-ink, .project-name.is-on .hw-ink { opacity: 1; }
+.project-name:hover .g, .project-name.is-on .g {
+  background-image: url("../assets/drawings/handwriting.png"), url("../assets/drawings/handwriting.png");
+  background-blend-mode: multiply;
+}
+.project-name:hover, .project-name.is-on { translate: 6px 0; }
+.project-name:focus-visible { outline: 2px dashed var(--ink-faint); outline-offset: 5px; }
+.project-hint { font-size: 19px; opacity: .85; transition: opacity .4s; }
+.project-hint.is-gone { opacity: 0; }
+.project-details { padding: .3em 0 0 .1em; }
+.project-details:not([hidden]) { animation: unfold .65s ease-out; }
+@keyframes unfold { from { opacity: 0; translate: 0 -8px; } to { opacity: 1; translate: 0 0; } }
+.project-what { font-size: 22px; line-height: 1.4; margin: 0 0 .35em; max-width: 30em; }
+
+/* the little chili beside "try this chili for a surprise" */
+.chili-surprise { display: flex; align-items: center; gap: .5em; margin: 2.4em 0 1em; flex-wrap: wrap; }
+.surprise-btn { font-size: 24px; }
+/* only "chili" (and the chili) are underlined */
+.ink-btn.surprise-btn, .ink-btn.surprise-btn:hover { background-image: none; padding-bottom: .1em; }
+.squig {
+  /* her line at its own proportions, so a short word gets a gentle wave
+     instead of a squashed one */
+  background: url("../assets/drawings/wavy-line.png") left bottom / auto .34em repeat-x;
+  padding-bottom: .3em;
+}
+.surprise-btn:hover .squig {
+  background-image: url("../assets/drawings/wavy-line.png"), url("../assets/drawings/wavy-line.png");
+  background-blend-mode: multiply;
+}
+.little-chili {
+  flex: none; border: 0; padding: 0; margin: 0; cursor: pointer;
+  background: none;
+  mix-blend-mode: multiply;
+}
+.little-chili img { display: block; width: 92px; height: 92px; }
+.little-chili:hover img { animation: wiggle .75s ease-in-out; }
+.little-chili img.chili-hop { animation: chili-hop 1.15s cubic-bezier(.3, .6, .4, 1); }
+@keyframes chili-hop {
+  0% { translate: 0 0; rotate: 0deg; }
+  35% { translate: 0 -26px; rotate: -200deg; }
+  70% { translate: 0 2px; rotate: -360deg; }
+  100% { translate: 0 0; rotate: -360deg; }
+}
+
+/* A single drawing piece standing on its own in the page (not on the table). */
+.solo { position: relative; left: auto; top: auto; display: inline-block; vertical-align: middle; flex: none; }
+
+/* -- contact */
+.squeeze-btn { font-size: 24px; margin: .3em 0; }
+.drops { list-style: none; padding: 0; margin: 1em 0 0; }
+.drop {
+  font-size: 28px;
+  margin: .55em 0;
+  width: fit-content;
+  animation: drip-in .9s cubic-bezier(.3, .6, .4, 1.3) both;
+  animation-delay: var(--delay);
+}
+.contact-link { color: var(--ink); text-decoration: none; outline: none; }
+.contact-link:focus-visible { outline: 2px dashed var(--ink-faint); outline-offset: 5px; }
+.contact-link:hover .ink-link {
+  background-image: url("../assets/drawings/wavy-line.png"), url("../assets/drawings/wavy-line.png");
+  background-blend-mode: multiply;
+}
+/* the address after the name: no underline, a little smaller and softer */
+.link-shown { font-size: .72em; color: var(--ink-soft); }
+@keyframes drip-in {
+  0% { opacity: 0; translate: -60px -50px; scale: .6; }
+  60% { opacity: 1; translate: 0 6px; scale: 1.03; }
+  100% { opacity: 1; translate: 0 0; scale: 1; }
+}
+
+/* -- the secret kitchen (js/sections/secret.js) */
+body[data-room="secret"] .room-scroll { padding: 8vh 7vw 14vh; pointer-events: auto; }
+body[data-room="secret"] .room-body { max-width: 980px; margin: 0 auto; }
+body[data-room="secret"] .room .back-end { display: block; width: 100%; max-width: 980px; margin-left: auto; margin-right: auto; }
+.kitchen-title { font-size: 56px; rotate: -1.5deg; }
+.kitchen { margin: 3.2em 0 0; }
+.kitchen-heading { font-size: 34px; font-weight: 400; margin: 0 0 .5em; }
+
+/* A few pieces of one drawing, shown together at any size. */
+.mini {
+  position: relative;
+  width: calc(var(--mw) * var(--k)); height: calc(var(--mh) * var(--k));
+}
+.mini > .piece {
+  left: calc((var(--x) - var(--ox)) * var(--k));
+  top: calc((var(--y) - var(--oy)) * var(--k));
+}
+.mini.slosh { transform-origin: 50% 85%; animation: slosh 1s ease-out; }
+
+.make-row { display: flex; gap: 3vw; align-items: flex-start; flex-wrap: wrap; }
+.make-bowl { position: relative; flex: none; }
+.make-side { flex: 1 1 320px; min-width: 0; }
+/* all the toppings in one even grid, each centred in a cell the same size */
+.toppings {
+  display: grid; grid-template-columns: repeat(auto-fill, 66px); gap: 8px 10px;
+  margin: .4em 0 1.2em; max-width: 460px;
+}
+.topping {
+  width: 66px; height: 66px; display: flex; align-items: center; justify-content: center;
+  background: none; border: 0; padding: 0; cursor: pointer; line-height: 0;
+  transition: translate .2s;
+}
+.topping:hover { translate: 0 -6px; }
+/* a topping calling out ("pick me!"), in her letters, just above it */
+.topping { position: relative; }
+.shout {
+  position: absolute; left: 50%; bottom: calc(100% - 4px); z-index: 3;
+  translate: -50% 0; rotate: var(--tilt, 0deg);
+  font-size: 17px; line-height: 1; white-space: nowrap; pointer-events: none;
+  animation: shout-in .45s cubic-bezier(.3, .7, .4, 1.5) both;
+  transition: opacity .5s, translate .5s;
+}
+.shout.is-gone { opacity: 0; translate: -50% -8px; }
+@keyframes shout-in { from { opacity: 0; scale: .4; } to { opacity: 1; scale: 1; } }
+.topping.shouting > :first-child { animation: shout-hop .6s ease-out; }
+@keyframes shout-hop { 0%, 100% { translate: 0 0; } 35% { translate: 0 -7px; } 60% { translate: 0 1px; } }
+.topping:hover .solo { animation: wiggle .75s ease-in-out; }
+.topping:focus-visible { outline: 2px dashed var(--ink-faint); outline-offset: 4px; }
+.soup-name { display: flex; align-items: baseline; gap: .6em; font-size: 22px; margin: 0 0 1em; flex-wrap: wrap; }
+.soup-name input {
+  font: inherit; font-size: 22px; color: var(--ink);
+  border: 0; padding: 2px 2px .3em; width: 11em; background: transparent;
+  background-image: url("../assets/drawings/wavy-line.png");
+  background-position: left bottom; background-size: 100% .3em; background-repeat: no-repeat;
+  outline: none;
+}
+.soup-name input:focus {
+  background-image: url("../assets/drawings/wavy-line.png"), url("../assets/drawings/wavy-line.png");
+  background-blend-mode: multiply;
+}
+.recipe { margin: 0 0 1em; }
+.recipe-title { font-size: 30px; margin: 0 0 .2em; }
+.recipe-list { list-style: none; padding: 0; margin: 0 0 .4em; font-size: 22px; line-height: 1.5; }
+.recipe-list li::before { content: none; }
+.recipe-empty .hw-ink { opacity: .6; }
+.recipe-spice { font-size: 20px; margin: 0; }
+.slurp-btn { font-size: 24px; }
+/* Toppings floating in the soup (soup maker only). The box covers the
+   soup's surface in Nisa's bowl drawing; anything below its front rim is
+   hidden, so the toppings look like they're sitting in the soup. */
+.soup-floaters {
+  position: absolute; pointer-events: none;
+  left: calc((230 - var(--ox)) * var(--k)); top: calc((700 - var(--oy)) * var(--k));
+  width: calc(1010 * var(--k)); height: calc(374 * var(--k));
+  rotate: -3deg;
+  -webkit-mask-image: linear-gradient(#000, #000), radial-gradient(ellipse 50% 30% at 50% 70%, #000 97%, transparent 100%);
+          mask-image: linear-gradient(#000, #000), radial-gradient(ellipse 50% 30% at 50% 70%, #000 97%, transparent 100%);
+  -webkit-mask-size: 100% 70%, 100% 100%; mask-size: 100% 70%, 100% 100%;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  mix-blend-mode: multiply;
+}
+.floater {
+  position: absolute; width: 24%; height: auto;
+  translate: -50% -72%; rotate: var(--r, 0deg);
+  mix-blend-mode: multiply;
+  animation: plop .6s cubic-bezier(.3, .7, .4, 1.3);
+  transition: opacity .5s, translate .5s;
+}
+.floater.is-gone { opacity: 0; translate: -50% -20%; }
+@keyframes plop { 0% { scale: 1.15 .8; } 60% { scale: .95 1.05; } 100% { scale: 1; } }
+.topping .drawn { width: 58px; height: 58px; display: block; mix-blend-mode: multiply; }
+.topping:hover .drawn { animation: wiggle .95s ease-in-out; }
+/* (drawings still being drawn: show nothing, not an empty box) */
+.topping .drawn:not([src]) { visibility: hidden; }
+.fly { max-width: none; }
+/* things falling into the soup (js/splash.js): the window ends at the
+   soup's surface, so whatever falls past it is gone */
+.chute { position: fixed; z-index: 30; overflow: hidden; pointer-events: none; mix-blend-mode: multiply; }
+.chute .fx-pic, .chute .fx-slice { position: absolute; display: block; max-width: none; }
+.fx-pic { mix-blend-mode: multiply; }
+/* the squirts and drops are kept faint, much lighter than the drawings */
+.chute .fx-pic { opacity: .38; }
+
+.mini-slurp { position: absolute; left: 62%; top: -2%; z-index: 2; pointer-events: none; }
+
+.game-hud { display: flex; align-items: center; gap: 1.6em; font-size: 24px; margin: 0 0 .6em; flex-wrap: wrap; }
+.game-lives { display: inline-flex; gap: 6px; }
+.game-lives .solo { transition: opacity .3s, scale .3s; }
+.game-lives .solo.is-lost { opacity: .12; scale: .8; }
+.game-field {
+  position: relative; overflow: hidden;
+  height: min(440px, 56vh);
+  /* framed with Nisa's wavy line (from "back to the table"), and the same
+     line turned on its side for the left and right edges */
+  --wv: 15px;
+  background-image:
+    url("../assets/drawings/wavy-line.png"), url("../assets/drawings/wavy-line.png"),
+    url("../assets/drawings/wavy-line-vertical.png"), url("../assets/drawings/wavy-line-vertical.png");
+  background-position: left top, left bottom, left top, right top;
+  background-size: 420px var(--wv), 420px var(--wv), var(--wv) 420px, var(--wv) 420px;
+  background-repeat: round no-repeat, round no-repeat, no-repeat round, no-repeat round;
+  background-blend-mode: multiply;
+  outline: none; touch-action: pan-y;
+}
+.game-field.is-playing { touch-action: none; cursor: none; }
+.game-field:focus-visible { outline: 2px dashed var(--ink-faint); outline-offset: 4px; }
+.game-field.game-bump { animation: game-bump .35s ease-out; }
+@keyframes game-bump { 0%, 100% { translate: 0 0; } 30% { translate: -5px 0; } 60% { translate: 4px 0; } }
+.game-bowl { position: absolute; bottom: calc(var(--wv) + 2px); translate: -50% 0; }
+.game-bowl.slosh { transform-origin: 50% 85%; animation: slosh .6s ease-out; }
+.faller { position: absolute; left: 0; top: 0; pointer-events: none; transition: opacity .3s, scale .3s; }
+.faller.is-caught { opacity: 0; scale: .5; }
+.game-overlay {
+  position: absolute; inset: var(--wv); z-index: 2;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6em;
+  padding: 0 10%; text-align: center; background: rgba(255, 255, 255, .82);
+}
+.game-overlay[hidden] { display: none; }
+.game-msg { font-size: 23px; line-height: 1.4; margin: 0; max-width: 26em; }
+.game-start { font-size: 28px; }
+
+/* ---- phones and tall screens -------------------------------------------- */
+
+/* On tall screens the page runs under the corner, so the little table
+   stays at the top of the page and scrolls away with it. */
+@media (max-aspect-ratio: 11/10) {
+  .ink-btn.has-hand.back-icon { position: static; display: block; width: fit-content; margin: 0 0 1.5vh auto; }
+}
+@media (max-aspect-ratio: 11/10) {
+  html, body { font-size: 18px; }
+  .room-scroll { padding: calc(var(--panel-top, 0px) + 2vh) 7vw 10vh; }
+  .lede { font-size: 21px; }
+  .room-title { font-size: 32px; }
+  .thought-title { font-size: 26px; }
+  .thought-excerpt, .thought-body p { font-size: 20px; }
+  .project-name { font-size: 26px; }
+  .project-what { font-size: 20px; }
+  .project-hint { font-size: 16px; }
+  .drop { font-size: 25px; }
+  body[data-room="secret"] .room-scroll { padding: 6vh 6vw 12vh; -webkit-mask-image: none; mask-image: none; }
+  .kitchen-title { font-size: 42px; }
+  .kitchen-heading { font-size: 28px; }
+  .make-bowl { margin: 0 auto; }
+}
+
+/* ---- reduced motion ------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: .001ms !important;
+  }
+  .steam-sway, .spoon { animation: none !important; }
+  .grp-slurp .slurp { animation: none !important; opacity: 1; }
+  .room { transition: opacity .25s !important; }
+}

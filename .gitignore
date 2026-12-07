@@ -1,0 +1,7 @@
+# Nisa's original photos and videos (645MB, one file is over GitHub's 100MB
+# limit). The site only uses the web-sized copies in assets/album/.
+photos_videos/
+
+# Mac and editor files
+.DS_Store
+.claude/
