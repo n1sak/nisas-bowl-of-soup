@@ -20,6 +20,14 @@
       const para = S.el("p", "lede");
       p.forEach((part) => {
         if (typeof part === "string") { para.append(part); return; }
+        if (part.tier) {
+          // words that open the soup tier list, with a very faint underline
+          const b = S.el("button", "faint-link", part.text);
+          b.type = "button";
+          b.addEventListener("click", () => openTier(b));
+          para.appendChild(b);
+          return;
+        }
         const a = S.el("a", "ink-link", part.text);
         a.href = part.href; a.target = "_blank"; a.rel = "noopener";
         para.appendChild(a);

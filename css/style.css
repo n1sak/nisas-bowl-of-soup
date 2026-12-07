@@ -455,6 +455,20 @@ body[data-mode="intro"] .obj { pointer-events: none; }
   outline: 2px dashed var(--ink-faint); outline-offset: 5px;
 }
 .ink-link { color: var(--ink); }
+/* "soup expert" in the about intro: opens the tier list. Her wavy line
+   again, but barely there, so it's a little secret. */
+.faint-link {
+  position: relative; display: inline-block; white-space: nowrap;
+  font: inherit; color: inherit; background: none; border: 0; margin: 0;
+  padding: 0 0 .32em; cursor: pointer; vertical-align: baseline;
+}
+.faint-link::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: .3em;
+  background: url("../assets/drawings/wavy-line.png") left bottom / 100% 100% no-repeat;
+  opacity: .22; transition: opacity .25s;
+}
+.faint-link:hover::after { opacity: .5; }
+.faint-link:focus-visible { outline: 2px dashed var(--ink-faint); outline-offset: 5px; }
 .back { margin-bottom: 4vh; }
 /* the top one: only her little table, in the top-right corner, with a
    short wavy underline so it reads as something to press */
