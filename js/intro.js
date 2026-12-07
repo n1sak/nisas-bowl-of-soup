@@ -34,7 +34,7 @@
     // Inside the bowl (in Nisa's drawing the bowl is centred near x 600;
     // its body runs from about y 1200 to 1750).
     hint.style.setProperty("--hx", (P.x + 620 * P.s).toFixed(1));
-    hint.style.setProperty("--hy", (P.y + 1300 * P.s).toFixed(1));
+    hint.style.setProperty("--hy", (P.y + 1220 * P.s).toFixed(1));
     hint.style.setProperty("--hs", S.layoutKey() === "tall" ? 58 : 40);
   }
   window.addEventListener("resize", () => { if (hint) placeHint(); });

@@ -615,12 +615,17 @@ body[data-mode="intro"] .obj { pointer-events: none; }
 .snap { cursor: zoom-in; outline: none; transition: scale .25s ease; }
 .snap:hover, .snap:focus-visible { z-index: 50 !important; scale: 1.03; }
 .snap:focus-visible { outline: 2px dashed var(--ink-soft); outline-offset: 4px; }
-/* a caption is written on the page just under its photo */
+/* a caption is written on a little white paper label stuck over its
+   photo's bottom edge (--cap-over and the 4px padding match capOver() /
+   CAP_PAD in js/sections/album.js) */
 .snap-cap {
-  position: absolute; z-index: 55; translate: -50% 0; margin-top: 6px; pointer-events: none;
-  width: max-content;
+  position: absolute; z-index: 55; translate: -50% 0; margin-top: calc(-1 * var(--cap-over, 14px)); pointer-events: none;
+  width: max-content; box-sizing: border-box;
+  padding: 4px 8px;
   font-size: 18px; line-height: 1.1; text-align: center;
   color: var(--ink);
+  background: var(--paper);
+  box-shadow: 0 1px 2px rgb(0 0 0 / .12), 0 1px 6px rgb(0 0 0 / .06);
   rotate: var(--cr);
 }
 /* each group's name, written at the top of its first page */

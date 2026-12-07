@@ -10,6 +10,10 @@
 
   const TITLE_H = 58;        // room for the group's title at the top of its first page
   const CAP_FONT = 18;       // caption size, in css px (matches .snap-cap)
+  // how far a caption's label sits up over its photo's bottom edge (less on
+  // a phone, where the photos are small); set on the book as --cap-over
+  const capOver = () => (single() ? 7 : 14);
+  const CAP_PAD = 8;         // the label's padding, top and bottom together (matches .snap-cap)
 
   let pages = [], book, leftSlot, rightSlot, counter, prevBtn, nextBtn, spread = 0, busy = false;
   let pageW = 450, pageHpx = 440;   // one page, in css px
@@ -27,15 +31,16 @@
   function layoutPage(photos, top, seed) {
     const n = photos.length;
     if (!n) return [];
-    const M = Math.max(12, pageW * 0.06);
+    const M = Math.max(10, pageW * 0.045);
     const Wa = pageW - 2 * M, Ha = pageHpx - 2 * M - top;
     const rnd = S.seeded(seed);
     // How many lines a caption takes in a column this wide (her letters are
-    // a little over half as wide as they are tall), and the room that needs.
+    // a little over half as wide as they are tall), and the room that needs
+    // under the photo: its label sits partly up over the photo's bottom edge.
     const capRoom = (ph, cw) => {
       if (!ph.caption) return 0;
-      const lines = Math.ceil((ph.caption.length * CAP_FONT * 0.6) / (cw * 0.98));
-      return 8 + lines * CAP_FONT * 1.12;
+      const lines = Math.ceil((ph.caption.length * CAP_FONT * 0.6) / (cw * 0.98 - 16));
+      return Math.max(0, lines * CAP_FONT * 1.12 + CAP_PAD - capOver()) + 8;
     };
     const slotOf = (cx, cy, w, h, cw) => ({
       x: ((cx - w / 2) / pageW) * 100, y: ((cy - h / 2) / pageHpx) * 100,
@@ -63,16 +68,18 @@
         counts.forEach((c) => { caps.push(Math.max(0, ...list.slice(i0, i0 + c).map((ph) => capRoom(ph, cw)))); i0 += c; });
         const ch = (H - caps.reduce((t, v) => t + v, 0)) / r;
         if (ch < 30) continue;
-        const roomW = cw * 0.93, roomH = ch * 0.92;
-        const target = roomW * roomH * 0.9;           // each photo's area
+        const roomW = cw * 0.95, roomH = ch * 0.95;
+        const target = roomW * roomH * 0.95;          // each photo's area
         const sizes = a.map((ai) => {
           const w = Math.sqrt(target * ai), h = w / ai;
-          const k = Math.min(1.25, roomW / w, roomH / h);
+          const k = Math.min(1.35, roomW / w, roomH / h);
           return { w: w * k, h: h * k };
         });
         const areas = sizes.map((z) => z.w * z.h);
         const even = Math.min(...areas) / Math.max(...areas);
-        const score = areas.reduce((t, v) => t + Math.log(v), 0) + m * Math.log(even) * 0.5;
+        // (a photo left on its own in a row, under fuller rows, looks stranded)
+        const lonely = per > 1 ? counts.filter((c) => c === 1).length : 0;
+        const score = areas.reduce((t, v) => t + Math.log(v), 0) + m * Math.log(even) * 0.5 - lonely * 1.5;
         if (!best || score > best.score) best = { score, counts, caps, cw, ch, sizes };
       }
       if (!best) return list.map(() => ({ x: 0, y: 0, w: 10, h: 10, cw: 20, z: 1 }));
@@ -89,7 +96,7 @@
         for (let j = 0; j < c; j++, i++) {
           let { w, h } = sizes[i];
           if (rcw > cw) {
-            const g = Math.max(1, Math.min(1.3, (rcw * 0.93) / w, (ch * 0.92) / h));
+            const g = Math.max(1, Math.min(1.3, (rcw * 0.95) / w, (ch * 0.95) / h));
             w *= g; h *= g;
           }
           out.push(slotOf(
@@ -103,11 +110,12 @@
 
     const b = photos.findIndex((ph) => ph.big);
     if (b < 0) return block(photos, M + top, Ha);
-    // The big one: most of the page's width, up to about half its height.
+    // The big one: about three quarters of the page's width, up to a little
+    // over a third of its height.
     const ab = aspectOf(photos[b]);
     const capB = capRoom(photos[b], Wa);
-    let wb = Wa * 0.9, hb = wb / ab;
-    if (hb > Ha * 0.5 - capB) { hb = Math.max(40, Ha * 0.5 - capB); wb = hb * ab; }
+    let wb = Wa * 0.76, hb = wb / ab;
+    if (hb > Ha * 0.4 - capB) { hb = Math.max(40, Ha * 0.4 - capB); wb = hb * ab; }
     const bandB = hb + capB + 12;
     const before = photos.slice(0, b), after = photos.slice(b + 1);
     const rest = Ha - bandB;
@@ -297,7 +305,7 @@
     const vh = window.innerHeight;
     const under = vh - top - navH - vh * 0.04 - 10;            // the space under the title
     const most = vh - navH - vh * 0.06;                          // a whole screen, less the buttons
-    const ah = Math.max(under, Math.min(most, vh * 0.66));
+    const ah = Math.max(under, Math.min(most, vh * 0.8));
     let w, h;
     if (single()) {
       w = col; h = Math.min(w * 1.55, Math.max(w * 1.15, most));   // (a phone page is a little taller, for the captions)
@@ -309,6 +317,7 @@
     book.style.width = w + "px";
     book.style.height = h + "px";
     book.style.marginLeft = Math.round((col - w) / 2) + "px";
+    book.style.setProperty("--cap-over", capOver() + "px");
     const pw = single() ? w : w / 2;
     if (Math.abs(pw - pageW) > 2 || Math.abs(h - pageHpx) > 2 || !pages.length) {
       pageW = pw; pageHpx = h; pages = makePages();
