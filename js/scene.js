@@ -399,12 +399,12 @@
     S.placeGroup(g, { x: at.x - sx * s, y: at.y - sy * s, s });
     ["slurp1", "slurp2", "slurp3"].forEach((id, i) => {
       const pc = S.piece(id, { className: "slurp" });
-      pc.style.setProperty("--delay", i * 360 + "ms");
+      pc.style.setProperty("--delay", i * 230 + "ms");
       g.appendChild(pc);
     });
     scene.stage.appendChild(g);
     slurpGroup = g;
-    setTimeout(() => { if (slurpGroup === g) slurpGroup = null; g.remove(); }, 3100);
+    setTimeout(() => { if (slurpGroup === g) slurpGroup = null; g.remove(); }, 2000);
   }
 
   // Pressing Nisa's soup at the table: slurp slurp slurp, then the bowl comes
@@ -418,7 +418,7 @@
       if (!S.rooms.tableShowing()) return;
       if (slurpGroup) slurpGroup.classList.add("is-leaving");
       S.rooms.open("about");
-    }, S.reducedMotion.matches ? 700 : 1900);
+    }, S.reducedMotion.matches ? 700 : 1250);
   }
 
   /* ---- pour it in, stir, then open --------------------------------------

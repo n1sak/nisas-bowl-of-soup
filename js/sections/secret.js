@@ -258,10 +258,10 @@
     const words = mini(["slurp1", "slurp2", "slurp3"], [225, 515, 540, 978], 120, { className: "mini-slurp grp-slurp" });
     ["slurp1", "slurp2", "slurp3"].forEach((id, i) => {
       words._parts[id].classList.add("slurp");
-      words._parts[id].style.setProperty("--delay", i * 360 + "ms");
+      words._parts[id].style.setProperty("--delay", i * 230 + "ms");
     });
     bowl.parentNode.appendChild(words);
-    setTimeout(() => words.remove(), 3100);
+    setTimeout(() => words.remove(), 2000);
     S.scene.poke(steam, "puff");
     counts = {};
     const gone = placed; placed = []; slotN = 0;
