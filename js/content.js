@@ -84,8 +84,8 @@ window.SOUP_CONTENT = {
         { src: "assets/album/100-0299.jpg", w: 1400, h: 1050, caption: "nyc, new york", alt: "" },
         { src: "assets/album/dsc02706-2.jpg", w: 1400, h: 933, caption: "london, uk", alt: "" },
         { src: "assets/album/dsc00519-3.jpg", w: 1400, h: 933, caption: "san juan, puerto rico", alt: "" },
-        { src: "assets/album/c0560.mp4", w: 2740, h: 1540, video: true, caption: "backpacking the appalachian mountains!", alt: "" },
-        { src: "assets/album/dsc01474.jpg", w: 1400, h: 933, caption: "wachusett mountain ski resort", alt: "" }
+        { src: "assets/album/dsc01474.jpg", w: 1400, h: 933, caption: "wachusett mountain ski resort", alt: "" },
+        { src: "assets/album/c0560.mp4", w: 2740, h: 1540, video: true, big: true, caption: "backpacking the appalachian mountains!", alt: "" }
         ]
       },
       {

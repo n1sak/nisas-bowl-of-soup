@@ -22,68 +22,94 @@
   // A page sets its photos out in neat rows, each with the same amount of
   // space (so tall and wide ones look about as big as each other), whole and
   // not touching, a little tilted as if stuck in by hand. The number of rows
-  // that makes the photos biggest wins.
+  // that makes the photos biggest wins. A photo marked big: true gets a wide
+  // row of its own.
   function layoutPage(photos, top, seed) {
-    const n = photos.length, a = photos.map(aspectOf);
+    const n = photos.length;
     if (!n) return [];
     const M = Math.max(12, pageW * 0.06);
     const Wa = pageW - 2 * M, Ha = pageHpx - 2 * M - top;
+    const rnd = S.seeded(seed);
     // How many lines a caption takes in a column this wide (her letters are
-    // about half as wide as they are tall), and the room that needs.
+    // a little over half as wide as they are tall), and the room that needs.
     const capRoom = (ph, cw) => {
       if (!ph.caption) return 0;
-      const lines = Math.ceil((ph.caption.length * CAP_FONT * 0.52) / (cw * 0.98));
+      const lines = Math.ceil((ph.caption.length * CAP_FONT * 0.6) / (cw * 0.98));
       return 8 + lines * CAP_FONT * 1.12;
     };
-    const rowsOf = (r) => {
-      const counts = [];
-      for (let k = 0, left = n; k < r; k++) { const c = Math.round(left / (r - k)); counts.push(c); left -= c; }
-      return counts;
-    };
-    let best = null;
-    for (let r = 1; r <= n; r++) {
-      const per = Math.ceil(n / r);
-      if (per * (r - 1) >= n) continue;               // (that many rows would leave one empty)
-      const counts = rowsOf(r), cw = Wa / per;
-      // each row keeps room under it for its longest caption
-      const caps = [];
-      let i0 = 0;
-      counts.forEach((c) => { caps.push(Math.max(0, ...photos.slice(i0, i0 + c).map((ph) => capRoom(ph, cw)))); i0 += c; });
-      const ch = (Ha - caps.reduce((t, v) => t + v, 0)) / r;
-      if (ch < 30) continue;
-      const roomW = cw * 0.93, roomH = ch * 0.92;
-      const target = roomW * roomH * 0.9;             // each photo's area
-      const sizes = a.map((ai) => {
-        const w = Math.sqrt(target * ai), h = w / ai;
-        const k = Math.min(1.25, roomW / w, roomH / h);
-        return { w: w * k, h: h * k };
-      });
-      const areas = sizes.map((z) => z.w * z.h);
-      const even = Math.min(...areas) / Math.max(...areas);
-      const score = areas.reduce((t, v) => t + Math.log(v), 0) + n * Math.log(even) * 0.5;
-      if (!best || score > best.score) best = { score, counts, caps, cw, ch, sizes };
-    }
-    if (!best) return photos.map(() => ({ x: 0, y: 0, w: 10, h: 10, cw: 20, z: 1 }));
-    const { counts, caps, cw, ch, sizes } = best;
-    const rnd = S.seeded(seed);
-    const slots = [];
-    let i = 0, rowTop = M + top;
-    counts.forEach((c, k) => {
-      const cy = rowTop + ch / 2;
-      const x0 = M + (Wa - c * cw) / 2;
-      for (let j = 0; j < c; j++, i++) {
-        const { w, h } = sizes[i];
-        const cx = x0 + cw * (j + 0.5) + (rnd() - 0.5) * cw * 0.03;
-        const y = cy + (rnd() - 0.5) * ch * 0.03;
-        slots.push({
-          x: ((cx - w / 2) / pageW) * 100, y: ((y - h / 2) / pageHpx) * 100,
-          w: (w / pageW) * 100, h: (h / pageHpx) * 100, z: 1,
-          cw: ((cw * 0.98) / pageW) * 100     // how wide its caption may be
-        });
-      }
-      rowTop += ch + caps[k];
+    const slotOf = (cx, cy, w, h, cw) => ({
+      x: ((cx - w / 2) / pageW) * 100, y: ((cy - h / 2) / pageHpx) * 100,
+      w: (w / pageW) * 100, h: (h / pageHpx) * 100, z: 1,
+      cw: ((cw * 0.98) / pageW) * 100     // how wide its caption may be
     });
-    return slots;
+
+    // Some photos in even rows, inside a band of the page.
+    function block(list, y0, H) {
+      const m = list.length, a = list.map(aspectOf);
+      if (!m) return [];
+      const rowsOf = (r) => {
+        const counts = [];
+        for (let k = 0, left = m; k < r; k++) { const c = Math.round(left / (r - k)); counts.push(c); left -= c; }
+        return counts;
+      };
+      let best = null;
+      for (let r = 1; r <= m; r++) {
+        const per = Math.ceil(m / r);
+        if (per * (r - 1) >= m) continue;             // (that many rows would leave one empty)
+        const counts = rowsOf(r), cw = Wa / per;
+        // each row keeps room under it for its longest caption
+        const caps = [];
+        let i0 = 0;
+        counts.forEach((c) => { caps.push(Math.max(0, ...list.slice(i0, i0 + c).map((ph) => capRoom(ph, cw)))); i0 += c; });
+        const ch = (H - caps.reduce((t, v) => t + v, 0)) / r;
+        if (ch < 30) continue;
+        const roomW = cw * 0.93, roomH = ch * 0.92;
+        const target = roomW * roomH * 0.9;           // each photo's area
+        const sizes = a.map((ai) => {
+          const w = Math.sqrt(target * ai), h = w / ai;
+          const k = Math.min(1.25, roomW / w, roomH / h);
+          return { w: w * k, h: h * k };
+        });
+        const areas = sizes.map((z) => z.w * z.h);
+        const even = Math.min(...areas) / Math.max(...areas);
+        const score = areas.reduce((t, v) => t + Math.log(v), 0) + m * Math.log(even) * 0.5;
+        if (!best || score > best.score) best = { score, counts, caps, cw, ch, sizes };
+      }
+      if (!best) return list.map(() => ({ x: 0, y: 0, w: 10, h: 10, cw: 20, z: 1 }));
+      const { counts, caps, cw, ch, sizes } = best;
+      const out = [];
+      let i = 0, rowTop = y0;
+      counts.forEach((c, k) => {
+        const x0 = M + (Wa - c * cw) / 2;
+        for (let j = 0; j < c; j++, i++) {
+          const { w, h } = sizes[i];
+          out.push(slotOf(
+            x0 + cw * (j + 0.5) + (rnd() - 0.5) * cw * 0.03,
+            rowTop + ch / 2 + (rnd() - 0.5) * ch * 0.03, w, h, cw));
+        }
+        rowTop += ch + caps[k];
+      });
+      return out;
+    }
+
+    const b = photos.findIndex((ph) => ph.big);
+    if (b < 0) return block(photos, M + top, Ha);
+    // The big one: most of the page's width, up to about half its height.
+    const ab = aspectOf(photos[b]);
+    const capB = capRoom(photos[b], Wa);
+    let wb = Wa * 0.9, hb = wb / ab;
+    if (hb > Ha * 0.5 - capB) { hb = Math.max(40, Ha * 0.5 - capB); wb = hb * ab; }
+    const bandB = hb + capB + 12;
+    const before = photos.slice(0, b), after = photos.slice(b + 1);
+    const rest = Ha - bandB;
+    const hBefore = rest * (before.length / Math.max(1, before.length + after.length));
+    const hAfter = rest - hBefore;
+    let y = M + top;
+    const out = block(before, y, hBefore);
+    y += hBefore;
+    out.push(slotOf(M + Wa / 2 + (rnd() - 0.5) * Wa * 0.02, y + 6 + hb / 2, wb, hb, Wa));
+    y += bandB;
+    return out.concat(block(after, y, hAfter));
   }
 
   // Each group is a spread: its first half (under the title) on the left
