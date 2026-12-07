@@ -23,7 +23,33 @@ window.SOUP_CONTENT = {
       "fun fact: soup is my favorite food... yum!"
     ],
     // The button under the intro: it stirs the bowl, then opens the photo album.
-    stirPrompt: "click me to stir for a surprise"
+    stirPrompt: "click me to stir for a surprise",
+    // Above that button sit a little bowl (it stirs too) and a lime.
+    // Clicking the lime pops up this list.
+    tierTitle: "my soup tier list",
+    tierBest: "mom's soup (the best and not rankable)",
+    tier: [
+      { soup: "mongolian hotpot", place: "yummi hotpot & tea (closed)" },
+      { soup: "pho ga", place: "chopstix" },
+      { soup: "tan tan udon", place: "marugame udon" },
+      { soup: "spicy chang's noodle soup", place: "pf chang's (discontinued)" },
+      { soup: "halal udon", place: "koya soho" },
+      { soup: "samosa soup", place: "burma superstar" },
+      { soup: "hot & sour soup", place: "nice day chinese" },
+      { soup: "laghman", place: "turpan uyghur restaurant" },
+      { soup: "chicken, ginger, rice soup", place: "yale dining hall" },
+      { soup: "tom yum soup", place: "new krungthai" },
+      { soup: "rasam", place: "kovai cafe" },
+      { soup: "curry khowsa", place: "Kyusu Burmese Cuisine (closed)" },
+      { soup: "soup dumplings", place: "din tai fung" },
+      { soup: "chicken corn soup", place: "ma's restaurant" },
+      { soup: "tomato noodle", place: "yunnan rice noodle house" },
+      { soup: "chicken tortilla soup", place: "baja fresh" },
+      { soup: "pho chay", place: "mecha noodle bar" },
+      { soup: "malatang", place: "mala town" },
+      { soup: "Chicken Vegetable Rice soup", place: "Eric's Deli Cafe" },
+      { soup: "Manchow soup", place: "red hot chili pepper" }
+    ]
   },
 
   /* ---- the sriracha: photo album --------------------------------------- */
@@ -291,8 +317,10 @@ window.SOUP_CONTENT = {
   /* ---- the limes: contact ---------------------------------------------- */
 
   contact: {
-    note: "say hi! i'm in san francisco + new york.",
-    squeezePrompt: "hold the lime to squeeze",
+    note: "say hi! pho better or pho worse",
+    squeezePrompt: "squeeze me",
+    // what drips out of the lime when it's squeezed (under the links)
+    squeezeNote: "send me your favorite soup recommendation!",
     // Leave href as null until you have the real link. `shown` is the
     // address written after the name (clicking it goes to the same place).
     links: [

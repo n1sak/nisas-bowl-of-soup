@@ -1,25 +1,46 @@
 /* ==========================================================================
    THE LIMES — how to reach Nisa.
-   Hold (or click) the lime to squeeze it, and the links drip out one by one.
+   The links are there straight away. Underneath, "squeeze me": hold (or
+   click) the lime and a little note drips out.
    Add links in js/content.js (contact.links).
    ========================================================================== */
 
 (function (S) {
   const C = S.C.contact;
-  let list, btn, squeezed = false, holdTimer = null, autoTimer = null;
+  let btn, note, squeezed = false, holdTimer = null, autoTimer = null;
 
   function build(pane) {
     pane.appendChild(S.handwriting(S.el("h2", "room-title"), "titleContact", "contact in-pho"));
     pane.appendChild(S.el("p", "lede", C.note));
+
+    const list = S.el("ul", "drops");
+    C.links.forEach((l, i) => {
+      const li = S.el("li", "drop");
+      li.style.setProperty("--delay", (i * 180) + "ms");
+      // the name (underlined), then ": " and the address itself, all one link
+      let a;
+      if (l.href) {
+        a = S.el("a", "contact-link");
+        a.href = l.href;
+        if (!/^mailto:/.test(l.href)) { a.target = "_blank"; a.rel = "noopener"; }
+      } else {
+        a = S.el("span", "contact-link");
+      }
+      a.appendChild(S.el("span", "ink-link", l.label));
+      if (l.shown) a.appendChild(S.el("span", "link-shown", ": " + l.shown));
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+    pane.appendChild(list);
 
     btn = S.el("button", "ink-btn squeeze-btn", C.squeezePrompt);
     btn.type = "button";
     btn.addEventListener("click", squeeze);
     pane.appendChild(btn);
 
-    list = S.el("ul", "drops");
-    list.setAttribute("aria-live", "polite");
-    pane.appendChild(list);
+    note = S.el("div", "squeeze-note");
+    note.setAttribute("aria-live", "polite");
+    pane.appendChild(note);
 
     const limes = S.scene.objects.limes;
     limes.addEventListener("pointerdown", () => {
@@ -39,26 +60,10 @@
     S.scene.poke(limes, "squeeze");
     if (squeezed) return;
     squeezed = true;
-    const hadFocus = document.activeElement === btn;
     btn.hidden = true;
-    if (hadFocus) setTimeout(() => { const first = list.querySelector("a, span"); if (first) { first.tabIndex = first.tabIndex < 0 ? -1 : first.tabIndex; first.focus(); } }, 300);
-    C.links.forEach((l, i) => {
-      const li = S.el("li", "drop");
-      li.style.setProperty("--delay", (i * 180) + "ms");
-      // the name (underlined), then ": " and the address itself, all one link
-      let a;
-      if (l.href) {
-        a = S.el("a", "contact-link");
-        a.href = l.href;
-        if (!/^mailto:/.test(l.href)) { a.target = "_blank"; a.rel = "noopener"; }
-      } else {
-        a = S.el("span", "contact-link");
-      }
-      a.appendChild(S.el("span", "ink-link", l.label));
-      if (l.shown) a.appendChild(S.el("span", "link-shown", ": " + l.shown));
-      li.appendChild(a);
-      list.appendChild(li);
-    });
+    const drop = S.el("p", "drop", C.squeezeNote);
+    drop.style.setProperty("--delay", "0ms");
+    note.appendChild(drop);
   }
 
   S.sections.contact = {
