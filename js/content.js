@@ -71,7 +71,9 @@ window.SOUP_CONTENT = {
         { src: "assets/album/img-0240.jpg", w: 1400, h: 973, caption: "goodnotes intern!", alt: "" },
         { src: "assets/album/c0956.mp4", w: 1810, h: 1018, video: true, caption: "3d cat!", alt: "" },
         { src: "assets/album/dsc03694.jpg", w: 1400, h: 788, caption: "before", alt: "" },
-        { src: "assets/album/dsc03729.jpg", w: 1400, h: 788, caption: "after", alt: "" }
+        { src: "assets/album/dsc03729.jpg", w: 1400, h: 788, caption: "after", alt: "" },
+        { src: "assets/album/img-6339.mp4", w: 960, h: 1280, video: true, caption: "grad cap", alt: "" },
+        { src: "assets/album/yale-alt-investments.jpg", w: 1400, h: 933, big: true, caption: "yale alternative investments", alt: "" }
         ]
       },
       {
@@ -85,6 +87,9 @@ window.SOUP_CONTENT = {
         { src: "assets/album/dsc02706-2.jpg", w: 1400, h: 933, caption: "london, uk", alt: "" },
         { src: "assets/album/dsc00519-3.jpg", w: 1400, h: 933, caption: "san juan, puerto rico", alt: "" },
         { src: "assets/album/dsc01474.jpg", w: 1400, h: 933, caption: "wachusett mountain ski resort", alt: "" },
+        { src: "assets/album/amsterdam.jpg", w: 1400, h: 933, caption: "amsterdam, netherlands", alt: "" },
+        { src: "assets/album/san-jose.jpg", w: 1400, h: 933, caption: "san jose, california", alt: "" },
+        { src: "assets/album/little-yosemite.jpg", w: 1400, h: 933, caption: "little yosemite, california", alt: "" },
         { src: "assets/album/c0560.mp4", w: 2740, h: 1540, video: true, big: true, caption: "backpacking the appalachian mountains!", alt: "" }
         ]
       },
@@ -95,7 +100,6 @@ window.SOUP_CONTENT = {
         { src: "assets/album/109-3729.jpg", w: 1400, h: 1050, caption: "THE GAME!", alt: "" },
         { src: "assets/album/img-0982.jpg", w: 1400, h: 935, caption: "froco group", alt: "" },
         { src: "assets/album/dsc07959-2.jpg", w: 1400, h: 933, caption: "Eid!", alt: "" },
-        { src: "assets/album/dsc00778.jpg", w: 1400, h: 1050, caption: "boola boola", alt: "" },
         { src: "assets/album/dsc09548.jpg", w: 1400, h: 933, caption: "touched the field", alt: "" },
         { src: "assets/album/c0679.mp4", w: 1920, h: 1080, video: true, caption: "my favorite memory", alt: "" },
         { src: "assets/album/img-1465.jpg", w: 1400, h: 1015, caption: "holiday dinner", alt: "" },
@@ -125,7 +129,10 @@ window.SOUP_CONTENT = {
         { src: "assets/album/img-6589.jpg", w: 1050, h: 1400, caption: "surprise party!", alt: "" },
         { src: "assets/album/c1028.mp4", w: 3840, h: 2160, video: true, caption: "so loved!", alt: "" },
         { src: "assets/album/dsc05375.jpg", w: 1400, h: 788, caption: "dinner with shriya", alt: "" },
-        { src: "assets/album/109-3122.jpg", w: 1400, h: 909, caption: "favorite form of transportation", alt: "" }
+        { src: "assets/album/109-3122.jpg", w: 1400, h: 909, caption: "favorite transportation", alt: "" },
+        { src: "assets/album/slithery-sisters.jpg", w: 1400, h: 937, caption: "slithery sisters", alt: "" },
+        { src: "assets/album/best-show.jpg", w: 1400, h: 933, caption: "a masterpiece", alt: "" },
+        { src: "assets/album/julia.jpg", w: 933, h: 1400, caption: "the best co-head", alt: "" }
         ]
       }
     ],

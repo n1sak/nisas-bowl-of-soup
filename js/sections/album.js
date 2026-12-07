@@ -119,7 +119,15 @@
     let first = 0;
     flat = [];
     (C.groups || []).forEach((g, gi) => {
-      const n = g.photos.length, k = Math.floor(n / 2);
+      // split so both pages carry about the same load; a big photo takes the room of ~3
+      const wt = g.photos.map(ph => ph.big ? 3 : 1), total = wt.reduce((a, b) => a + b, 0);
+      const n = g.photos.length;
+      let k = Math.floor(n / 2), best = Infinity, left = 0;
+      for (let i = 0; i <= n; i++) {
+        const d = Math.abs(total - 2 * left);
+        if (d < best) { best = d; k = i; }
+        left += wt[i] || 0;
+      }
       const halves = [g.photos.slice(0, k), g.photos.slice(k)];
       halves.forEach((photos, hi) => {
         out.push({
