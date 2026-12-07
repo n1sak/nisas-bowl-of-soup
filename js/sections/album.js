@@ -9,7 +9,7 @@
   const C = S.C.album;
 
   const TITLE_H = 58;        // room for the group's title at the top of its first page
-  const CAP_FONT = 14;       // caption size, in css px (matches .snap-cap)
+  const CAP_FONT = 18;       // caption size, in css px (matches .snap-cap)
 
   let pages = [], book, leftSlot, rightSlot, counter, prevBtn, nextBtn, spread = 0, busy = false;
   let pageW = 450, pageHpx = 440;   // one page, in css px
