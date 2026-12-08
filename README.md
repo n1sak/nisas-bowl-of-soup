@@ -34,6 +34,8 @@ Clicking a condiment first puts some of it into the soup (`js/splash.js`). The s
 
 To put the table back down (the page underneath closes): her little table drawing in the top-right corner of each page, with a short wavy underline (it stays in the corner on wide screens; on tall screens it sits at the right, above the title, and scrolls away), "back to the table" at the bottom, Esc, or the browser's back button. Each section also has its own link, for example `/#photos`.
 
+In the bottom-right corner, the whole time (opening, table, every page, secret kitchen), there's a little L and M in her letters, each with a short wavy underline: L opens her linkedin in a new tab; M copies her email and "email copied!" floats up just above the letters for a couple of seconds (if a browser won't copy, M starts an email to her instead) (`corner` in `js/content.js`). They sit on a soft patch of white so a page scrolling under them doesn't run into them, and the big photo view covers them.
+
 **Small surprises**
 - Move the mouse quickly through the steam and it leans away, like you're blowing on it.
 - Click the heart in the logo and it falls into the soup.

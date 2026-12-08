@@ -18,6 +18,12 @@ window.SOUP_CONTENT = {
     text: "cs + math @ yale",
     link: { label: "linkedin", href: "https://www.linkedin.com/in/nisakeshwani/" }
   },
+  // the little letters in the bottom-right corner, there the whole time
+  // (M copies `copy` and says `copied`)
+  corner: [
+    { letter: "L", label: "linkedin", href: "https://www.linkedin.com/in/nisakeshwani/" },
+    { letter: "M", label: "copy my email", href: "mailto:nisa.keshwani@yale.edu", copy: "nisa.keshwani@yale.edu", copied: "email copied!" }
+  ],
 
   /* ---- the spoon: about me --------------------------------------------- */
 

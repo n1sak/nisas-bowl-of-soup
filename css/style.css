@@ -52,6 +52,36 @@ button { font: inherit; color: inherit; }
 
 .noscript { padding: 10vh 8vw; font-size: 24px; }
 
+/* her little L (linkedin) and M (email), in the bottom-right corner the
+   whole time (js/main.js); under the big photo view */
+.corner-links {
+  position: fixed; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); right: 22px; z-index: 35;
+  display: flex; gap: 12px;
+  /* a soft patch of paper, so a page scrolling under them doesn't run into them */
+  padding: 2px 6px; border-radius: 14px;
+  background: rgb(255 255 255 / .9); box-shadow: 0 0 10px 8px rgb(255 255 255 / .9);
+  opacity: 0; transition: opacity .6s ease;
+}
+body:not(.is-loading) .corner-links { opacity: 1; }
+.corner-link {
+  display: block; padding: 2px 3px 3px;
+  font-size: 30px; line-height: 1; color: var(--ink); text-decoration: none;
+  background: url("../assets/drawings/wavy-line.png") left bottom / 100% 6px no-repeat;
+  opacity: .8; transition: opacity .2s, translate .2s;
+}
+.corner-link:hover { opacity: 1; translate: 0 -2px; }
+/* "email copied!", floating up just above the letters for a moment */
+.corner-note {
+  position: absolute; right: 2px; bottom: calc(100% + 10px);
+  font-size: 19px; white-space: nowrap; color: var(--ink-soft);
+  padding: 2px 6px; border-radius: 12px;
+  background: rgb(255 255 255 / .9); box-shadow: 0 0 8px 6px rgb(255 255 255 / .9);
+  pointer-events: none;
+  opacity: 0; translate: 0 6px; transition: opacity .3s ease, translate .3s ease;
+}
+.corner-note.is-shown { opacity: 1; translate: 0 0; }
+.corner-link:focus-visible { outline: 2px dashed var(--ink-faint); outline-offset: 3px; }
+
 /* ---- the stage ---------------------------------------------------------- */
 
 .stage {
