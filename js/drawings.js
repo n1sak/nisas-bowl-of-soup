@@ -127,10 +127,12 @@ window.SOUP_DRAWINGS = (function () {
     wide: {
       w: 1600, h: 1000,
       intro: {
-        logo:  { x: 483.5, y: 7.9,  s: 0.42 },   // ink centred on the page
-        plain: { x: 660.8, y: 535,  s: 0.22 },  // bowl's ink centred on the page, under "bowl of soup"
+        // (a touch smaller and higher, so the tagline has room under the bowl
+        // and above the bottom of the screen)
+        logo:  { x: 497.4, y: -10,  s: 0.40 },   // ink centred on the page
+        plain: { x: 660.8, y: 494,  s: 0.22 },  // bowl's ink centred on the page, under "bowl of soup"
         // "cs + math @ yale · linkedin": x is its middle, y its top, f its letter size
-        tagline: { x: 800, y: 933, f: 40 }       // under the plain bowl
+        tagline: { x: 800, y: 904, f: 40 }       // under the plain bowl
       },
       table: {
         logo:  { x: 39.2,  y: 30,    s: 0.21 },
@@ -147,7 +149,7 @@ window.SOUP_DRAWINGS = (function () {
       intro: {
         logo:  { x: 0.3,   y: 68.2, s: 0.66 },
         plain: { x: 234.2, y: 930,  s: 0.42 },  // same
-        tagline: { x: 500, y: 1683, f: 62 }
+        tagline: { x: 500, y: 1698, f: 62 }
       },
       table: {
         logo:  { x: 24.6,  y: 22.8,  s: 0.3 },
