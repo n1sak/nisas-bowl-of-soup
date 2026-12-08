@@ -138,7 +138,7 @@ window.SOUP_CONTENT = {
         title: "adventure",
         photos: [
         { src: "assets/album/img-7297.mp4", w: 1440, h: 1920, video: true, caption: "carmel, california", alt: "" },
-        { src: "assets/album/boston-fenway.jpg", w: 1400, h: 788, caption: "boston, massachusetts", alt: "" },
+        { src: "assets/album/boston-skyline.jpg", w: 1400, h: 788, caption: "boston, massachusetts", alt: "" },
         { src: "assets/album/dsc03986.jpg", w: 1400, h: 749, caption: "nara, japan", alt: "" },
         { src: "assets/album/dsc02328.jpg", w: 1400, h: 788, caption: "tokyo, japan", alt: "" },
         { src: "assets/album/100-0299.jpg", w: 1400, h: 1050, caption: "nyc, new york", alt: "" },
@@ -176,6 +176,7 @@ window.SOUP_CONTENT = {
     ],
     // Not in the album right now (put a line back into a group to show it).
     unused: [
+      { src: "assets/album/boston-fenway.jpg", w: 1400, h: 788, caption: "boston, massachusetts", alt: "" },
       { src: "assets/album/dsc06455.jpg", w: 1400, h: 788, caption: "boston, massachusetts", alt: "" },
     ],
     nextLabel: "turn the page",
