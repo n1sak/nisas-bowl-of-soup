@@ -82,12 +82,14 @@ window.SOUP_CONTENT = {
         title: "yale",
         photos: [
         { src: "assets/album/109-1937-3.jpg", w: 1400, h: 1050, caption: "fall fest", alt: "" },
+        { src: "assets/album/yale-farm.jpg", w: 1400, h: 787, caption: "yale farm", alt: "" },
         { src: "assets/album/109-3729.jpg", w: 1400, h: 1050, caption: "THE GAME!", alt: "" },
         { src: "assets/album/img-0982.jpg", w: 1400, h: 935, caption: "froco group", alt: "" },
         { src: "assets/album/dsc07959-2.jpg", w: 1400, h: 933, caption: "Eid!", alt: "" },
         { src: "assets/album/dsc09548.jpg", w: 1400, h: 933, caption: "touched the field", alt: "" },
         { src: "assets/album/c0679.mp4", w: 1920, h: 1080, video: true, caption: "my favorite memory", alt: "" },
         { src: "assets/album/img-1465.jpg", w: 1400, h: 1015, caption: "holiday dinner", alt: "" },
+        { src: "assets/album/no-soup.jpg", w: 1400, h: 788, caption: "no soup?", alt: "" },
         { src: "assets/album/c0686.mp4", w: 1920, h: 1080, video: true, caption: "what a feast?!", alt: "" },
         { src: "assets/album/dsc00029.jpg", w: 1400, h: 933, caption: "snowball fight", alt: "" },
         { src: "assets/album/dsc01439.jpg", w: 1400, h: 933, caption: "where's the ground?", alt: "" },
@@ -139,8 +141,10 @@ window.SOUP_CONTENT = {
         photos: [
         { src: "assets/album/img-7297.mp4", w: 1440, h: 1920, video: true, caption: "carmel, california", alt: "" },
         { src: "assets/album/boston-skyline.jpg", w: 1400, h: 788, caption: "boston, massachusetts", alt: "" },
+        { src: "assets/album/new-haven.jpg", w: 1400, h: 788, caption: "new haven, connecticut", alt: "" },
         { src: "assets/album/dsc03986.jpg", w: 1400, h: 749, caption: "nara, japan", alt: "" },
         { src: "assets/album/dsc02328.jpg", w: 1400, h: 788, caption: "tokyo, japan", alt: "" },
+        { src: "assets/album/mt-fuji.jpg", w: 1400, h: 788, caption: "mt. fuji", alt: "" },
         { src: "assets/album/100-0299.jpg", w: 1400, h: 1050, caption: "nyc, new york", alt: "" },
         { src: "assets/album/dsc02706-2.jpg", w: 1400, h: 933, caption: "london, uk", alt: "" },
         { src: "assets/album/dsc00519-3.jpg", w: 1400, h: 933, caption: "san juan, puerto rico", alt: "" },
@@ -172,7 +176,8 @@ window.SOUP_CONTENT = {
         { src: "assets/album/109-3122.jpg", w: 1400, h: 909, caption: "favorite transportation", alt: "" },
         { src: "assets/album/slithery-sisters.jpg", w: 1400, h: 937, caption: "slithery sisters", alt: "" },
         { src: "assets/album/best-show.jpg", w: 1400, h: 933, caption: "a masterpiece", alt: "" },
-        { src: "assets/album/julia.jpg", w: 933, h: 1400, caption: "the best co-head", alt: "" }
+        { src: "assets/album/julia.jpg", w: 933, h: 1400, caption: "the best co-head", alt: "" },
+        { src: "assets/album/white-elephant.jpg", w: 1400, h: 788, caption: "y-hite elephant", alt: "" }
         ]
       }
     ],

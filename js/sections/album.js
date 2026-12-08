@@ -44,13 +44,13 @@
     const capRoom = (ph, cw) => {
       if (!ph.caption) return 0;
       const f = capFont();
-      const lines = Math.ceil((ph.caption.length * f * 0.6) / (cw * 0.98 - 16));
+      const lines = Math.ceil((ph.caption.length * f * 0.6) / (cw * 0.95 - 16));
       return Math.max(0, lines * f * 1.12 + CAP_PAD - capOver()) + 8;
     };
     const slotOf = (cx, cy, w, h, cw) => ({
       x: ((cx - w / 2) / pageW) * 100, y: ((cy - h / 2) / pageHpx) * 100,
       w: (w / pageW) * 100, h: (h / pageHpx) * 100, z: 1,
-      cw: ((cw * 0.98) / pageW) * 100     // how wide its caption may be
+      cw: ((cw * 0.95) / pageW) * 100     // how wide its caption may be (a little less than its column, so two tilted labels side by side never touch)
     });
 
     // Some photos in even rows, inside a band of the page.
