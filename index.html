@@ -34,6 +34,21 @@
 <body class="is-loading" data-mode="loading">
   <a class="skip" href="#table">skip to the table</a>
 
+  <!-- One even curve that shows Nisa's drawings a bit darker (her request):
+       the pencil gets darker, white paper stays white, and see-through
+       drawings get a little more solid. The files themselves are untouched.
+       Used from css/style.css. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="pencil-darker" color-interpolation-filters="sRGB">
+      <feComponentTransfer>
+        <feFuncR type="gamma" exponent="2.1"/>
+        <feFuncG type="gamma" exponent="2.1"/>
+        <feFuncB type="gamma" exponent="2.1"/>
+        <feFuncA type="gamma" exponent=".6"/>
+      </feComponentTransfer>
+    </filter>
+  </svg>
+
   <main id="table">
     <h1 class="sr-only">Nisa's bowl of soup</h1>
 

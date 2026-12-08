@@ -7,9 +7,9 @@
 
 :root {
   --paper: #ffffff;
-  --ink: #474747;        /* body text: graphite */
-  --ink-soft: #666666;   /* notes */
-  --ink-faint: #8c8c8c;  /* placeholders, dashes */
+  --ink: #2e2e2e;        /* body text: graphite */
+  --ink-soft: #4a4a4a;   /* notes */
+  --ink-faint: #737373;  /* placeholders, dashes */
   --font: "Gaegu", "Comic Neue", "Segoe Print", "Bradley Hand", cursive;
 
   /* The stage is a fixed-size drawing (stage units) scaled to fit. */
@@ -37,6 +37,8 @@ html, body {
   -webkit-font-smoothing: antialiased;
 }
 img { max-width: none; }
+/* every drawing a bit darker (the curve is in index.html); not the photos */
+img:not(.snap img):not(.lb-media img) { filter: url(#pencil-darker); }
 button { font: inherit; color: inherit; }
 
 .sr-only {
@@ -67,7 +69,7 @@ body:not(.is-loading) .corner-links { opacity: 1; }
   display: block; padding: 2px 3px 3px;
   font-size: 30px; line-height: 1; color: var(--ink); text-decoration: none;
   background: url("../assets/drawings/wavy-line.png") left bottom / 100% 6px no-repeat;
-  opacity: .8; transition: opacity .2s, translate .2s;
+  opacity: .95; transition: opacity .2s, translate .2s;
 }
 .corner-link:hover { opacity: 1; translate: 0 -2px; }
 /* "email copied!", floating up just above the letters for a moment */
@@ -193,7 +195,7 @@ body.is-loading .stage { opacity: 0; }
   pointer-events: none;
   opacity: 0; transition: opacity .9s ease;
 }
-.tagline.is-in { opacity: .85; }
+.tagline.is-in { opacity: 1; }
 /* a page open under the table, or the secret kitchen: it steps away */
 .stage.room-below .tagline, .stage.room-open .tagline { opacity: 0 !important; }
 .stage.room-below .tagline-link, .stage.room-open .tagline-link { pointer-events: none; }
@@ -214,7 +216,7 @@ body[data-mode="table"] .logo-hit { pointer-events: auto; }
   opacity: 0; transition: opacity .5s;
   mix-blend-mode: multiply;   /* moving makes it a layer: keep the paper see-through */
 }
-.scroll-hint.is-in { opacity: .55; animation: hint-bounce 2.2s ease-in-out infinite; }
+.scroll-hint.is-in { opacity: .8; animation: hint-bounce 2.2s ease-in-out infinite; }
 @keyframes hint-bounce {
   0%, 40%, 100% { translate: -50% 0; }
   15% { translate: -50% calc(var(--u) * -14); }
@@ -229,7 +231,7 @@ body[data-mode="table"] .logo-hit { pointer-events: auto; }
   opacity: 0; transition: opacity .6s;
   mix-blend-mode: multiply;
 }
-body[data-mode="table"]:not([data-room]) .spoon-hint { opacity: .7; animation: hint-nudge 2.6s ease-in-out infinite; }
+body[data-mode="table"]:not([data-room]) .spoon-hint { opacity: .9; animation: hint-nudge 2.6s ease-in-out infinite; }
 /* the letters ride along the top of the arrow's curve (placed one by one
    in scene.js) */
 .spoon-hint-words { position: absolute; left: 0; top: 0; font-size: calc(var(--hf, 56) * var(--k)); }
@@ -476,7 +478,9 @@ body[data-mode="intro"] .obj { pointer-events: none; }
 
 /* Nisa's letters (js/handwriting.js). Each .g is one character: a window
    onto her alphabet strip, sized from the text's font size so headings,
-   buttons and captions keep their sizes. */
+   buttons and captions keep their sizes. Each letter is her strip laid
+   three times over itself (multiplied), so her pencil reads darker and easier;
+   the strokes themselves are untouched. */
 .hw { --hk: calc(1.2em / 144); }
 .hw-ink { user-select: none; -webkit-user-select: none; }
 .hw-word { white-space: nowrap; }
@@ -485,7 +489,8 @@ body[data-mode="intro"] .obj { pointer-events: none; }
   width: calc(var(--w) * var(--hk));
   height: calc(144 * var(--hk));
   vertical-align: calc(-32 * var(--hk));   /* her baseline on the text's baseline */
-  background: url("../assets/drawings/handwriting.png") no-repeat;
+  background: url("../assets/drawings/handwriting.png") no-repeat, url("../assets/drawings/handwriting.png") no-repeat, url("../assets/drawings/handwriting.png") no-repeat;
+  background-blend-mode: multiply;
   background-size: calc(var(--strip-w, 6329) * var(--hk)) 100%;
   background-position: calc(var(--o) * var(--hk) * -1) 0;
   mix-blend-mode: multiply;
@@ -565,7 +570,6 @@ body[data-mode="intro"] .obj { pointer-events: none; }
 .is-placeholder { color: var(--ink-faint); }
 .is-placeholder .hw-ink { opacity: .55; }
 /* softer lines (dates, page numbers, side notes) */
-.aside .hw-ink, .thought-date .hw-ink { opacity: .8; }
 
 /* -- about */
 .stir-btn { margin: .4em 0 1em; font-size: 24px; }
@@ -611,7 +615,6 @@ body[data-mode="intro"] .obj { pointer-events: none; }
 .lime-note { display: inline-flex; align-items: baseline; gap: 8px; cursor: pointer; margin-bottom: 14px; }
 .lime-arrow, .lime-note-words { font-size: 17px; }
 .lime-note-words { color: var(--ink-soft); white-space: nowrap; }
-.lime-note .hw-ink { opacity: .85; }
 @keyframes arrow-nudge { 50% { translate: 5px 2px; } }
 .about-bowl .mini { transform-origin: 50% 85%; }
 /* the little spoon: hidden until a stir; its slot in the rim hides while it's in */
@@ -714,7 +717,7 @@ body[data-mode="intro"] .obj { pointer-events: none; }
   display: flex; align-items: center; justify-content: center;
   padding: 0; margin: 0; border: 0; background: none; cursor: pointer;
   font-size: calc(var(--side, 56px) * 1.05); color: var(--ink);
-  opacity: .85; transition: opacity .2s, translate .2s;
+  opacity: .95; transition: opacity .2s, translate .2s;
 }
 .page-arrow-prev { right: 100%; }
 .page-arrow-next { left: 100%; }
@@ -863,17 +866,17 @@ body[data-mode="intro"] .obj { pointer-events: none; }
   font-size: 30px; line-height: 1.15; text-align: left; cursor: pointer;
   transition: translate .25s ease;
 }
-/* her pencil as drawn, a touch lighter; on hover (or while open) each
-   letter is drawn twice, multiplied, so it reads darker */
-.project-name .hw-ink { opacity: .6; transition: opacity .2s; }
+/* her letters a touch lighter; on hover (or while open) each letter is
+   laid five times over itself, so it reads darker */
+.project-name .hw-ink { opacity: .8; transition: opacity .2s; }
 .project-name:hover .hw-ink, .project-name.is-on .hw-ink { opacity: 1; }
 .project-name:hover .g, .project-name.is-on .g {
-  background-image: url("../assets/drawings/handwriting.png"), url("../assets/drawings/handwriting.png");
-  background-blend-mode: multiply;
+  background-image: url("../assets/drawings/handwriting.png"), url("../assets/drawings/handwriting.png"), url("../assets/drawings/handwriting.png"), url("../assets/drawings/handwriting.png"), url("../assets/drawings/handwriting.png");
+  background-repeat: no-repeat;
 }
 .project-name:hover, .project-name.is-on { translate: 6px 0; }
 .project-name:focus-visible { outline: 2px dashed var(--ink-faint); outline-offset: 5px; }
-.project-hint { font-size: 19px; opacity: .85; transition: opacity .4s; }
+.project-hint { font-size: 19px; opacity: 1; transition: opacity .4s; }
 .project-hint.is-gone { opacity: 0; }
 .project-details { padding: .3em 0 0 .1em; }
 .project-details:not([hidden]) { animation: unfold .65s ease-out; }
@@ -1002,7 +1005,7 @@ body[data-room="secret"] .room .back-end { display: block; width: 100%; max-widt
 .recipe-title { font-size: 30px; margin: 0 0 .2em; }
 .recipe-list { list-style: none; padding: 0; margin: 0 0 .4em; font-size: 22px; line-height: 1.5; }
 .recipe-list li::before { content: none; }
-.recipe-empty .hw-ink { opacity: .6; }
+.recipe-empty .hw-ink { opacity: .8; }
 .recipe-spice { font-size: 20px; margin: 0; }
 .slurp-btn { font-size: 24px; }
 /* Toppings floating in the soup (soup maker only). The box covers the
