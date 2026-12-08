@@ -40,6 +40,8 @@
       pane.appendChild(para);
     });
 
+    if (C.now) buildNow(pane);
+
     // "click me to stir for a surprise", then to its right a little bowl
     // (it stirs too, with its own spoon) and a lime (the tier list).
     const row = S.el("div", "about-bowls");
@@ -61,10 +63,107 @@
     lime.setAttribute("aria-label", "the lime: " + C.tierTitle);
     lime.appendChild(mini(["limeHalf"], S.D.pieces.limeHalf.rect, 50));
     lime.addEventListener("click", () => openTier(lime));
-    row.append(stirBtn, littleBowl, lime);
+    // An arrow from the words to the little bowl (kept with the bowl, so
+    // they wrap onto a new line together), and a smaller one pointing back
+    // at the lime from "(another surprise?!)".
+    const toBowl = S.el("span", "about-pair");
+    toBowl.append(hintArrow("stir-arrow"), littleBowl);
+    const toLime = S.el("span", "about-pair");
+    toLime.appendChild(lime);
+    if (C.limeNote) {
+      const note = S.el("span", "lime-note");
+      note.setAttribute("aria-hidden", "true");   // (the lime button says it)
+      note.append(hintArrow("lime-arrow"), S.el("span", "lime-note-words", C.limeNote));
+      note.addEventListener("click", () => openTier(lime));
+      toLime.appendChild(note);
+    }
+    row.append(stirBtn, toBowl, toLime);
     pane.appendChild(row);
 
     buildTier();
+  }
+
+  // Plain words and { text, href } links, into `into`.
+  function words(into, parts) {
+    (Array.isArray(parts) ? parts : [parts]).forEach((part) => {
+      if (typeof part === "string") { into.append(part); return; }
+      const a = S.el("a", "ink-link", part.text);
+      a.href = part.href; a.target = "_blank"; a.rel = "noopener";
+      into.appendChild(a);
+    });
+  }
+  // One "~ ..." line (the ~ hangs out to the left of the words).
+  function tildeLine(parts) {
+    const li = S.el("li");
+    const body = S.el("span", "tilde-words");
+    words(body, parts);
+    li.append(S.el("span", "tilde", "~"), body);
+    return li;
+  }
+
+  /* ---- "currently:" and the positions under it ------------------------
+     The positions open while you hover over the line (or anywhere on the
+     list once it's open), and a click or tap keeps them open until the
+     next one. */
+  let positions = null;
+  function buildNow(pane) {
+    const box = S.el("div", "about-now");
+    box.appendChild(S.el("p", "lede now-title", C.nowTitle));
+    const list = S.el("ul", "tilde-list now-list");
+    C.now.forEach((line) => list.appendChild(tildeLine(line)));
+    box.appendChild(list);
+
+    if (C.positions && C.positions.length) {
+      const wrap = S.el("div", "positions");
+      const btn = S.el("button", "ink-btn positions-btn", S.isTouch() ? C.positionsHintTouch : C.positionsHint);
+      btn.type = "button";
+      btn.setAttribute("aria-expanded", "false");
+      btn.setAttribute("aria-controls", "about-positions");
+      const drawer = S.el("div", "positions-drawer");
+      drawer.id = "about-positions";
+      const inner = S.el("ul", "tilde-list positions-list");
+      C.positions.forEach((p) => inner.appendChild(tildeLine(p)));
+      drawer.appendChild(inner);
+      wrap.append(btn, drawer);
+      box.appendChild(wrap);
+
+      let pinned = false, hovering = false, leaveT = 0;
+      const show = () => {
+        const open = pinned || hovering;
+        wrap.classList.toggle("is-open", open);
+        btn.setAttribute("aria-expanded", String(open));
+        drawer.inert = !open;
+      };
+      // Over the line (or the open list; it can't be hovered while it's
+      // hidden). Only a real mouse or pen hovers: a tap is the click below.
+      [btn, drawer].forEach((el) => {
+        el.addEventListener("pointerenter", (e) => {
+          if (e.pointerType === "touch") return;
+          clearTimeout(leaveT); hovering = true; show();
+        });
+        el.addEventListener("pointerleave", (e) => {
+          if (e.pointerType === "touch") return;
+          clearTimeout(leaveT);
+          leaveT = setTimeout(() => { hovering = false; show(); }, 220);
+        });
+      });
+      // (open from hovering, a click keeps it open after the mouse leaves)
+      btn.addEventListener("click", () => { pinned = !pinned; show(); });
+      positions = { close() { clearTimeout(leaveT); pinned = hovering = false; show(); } };
+      show();
+    }
+    pane.appendChild(box);
+  }
+
+  // The little curved arrow from "click me" at the table (the one drawn in
+  // her style, js/sections/kitchen-art.js), sized and turned in the css.
+  function hintArrow(className) {
+    const img = new Image();
+    img.className = "hint-arrow " + className;
+    img.alt = "";
+    img.setAttribute("aria-hidden", "true");
+    img.src = S.kitchenArt("arrow");
+    return img;
   }
 
   // A few pieces of one drawing, shown together `width` css px wide.
@@ -301,6 +400,7 @@
     open() {},
     close() {
       closeTier();
+      if (positions) positions.close();
       clearTimeout(stirring); stirring = null; drag = null; justStirred = false;
       cancelAnimationFrame(stirRaf); cancelAnimationFrame(settleRaf);
       stirAnims.forEach((a) => a.cancel()); stirAnims = [];

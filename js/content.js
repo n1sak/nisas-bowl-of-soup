@@ -30,9 +30,33 @@ window.SOUP_CONTENT = {
       "hi, i'm nisa! i'm studying cs+math at yale university, and i'm from the bay area! #ilovecalifornia",
       ["fun fact: soup is my favorite food... yum! i'm a soupert ", { text: "soup expert", tier: true, around: ["(", ")"] }]
     ],
+    // "experience", under the intro: one line each, written the same way as
+    // the intro (plain words, and { text, href } for a link).
+    nowTitle: "experience:",
+    now: [
+      ["spring intern @ ", { text: "goodnotes", href: "https://www.goodnotes.com/" }, " (2022 ipad app of the year)"],
+      [{ text: "jane street", href: "https://www.janestreet.com/" }, " technology program (summer 2026)"],
+      [{ text: "datadog", href: "https://www.datadoghq.com/" }, " sophomore software engineering program (datapups)"]
+    ],
+    // Under that, a line that opens this list when you hover over it
+    // (tap it on a phone).
+    positionsHint: "hover over me to see my positions",
+    positionsHintTouch: "tap me to see my positions",
+    positions: [
+      "yale alternative investments - project manager (echo river capital) and quantitative analyst (insight partners, sun hung kai capital partners)",
+      "yale cs career fair - director",
+      "yes (yale entrepreneurial society) - fellow",
+      "yale university cs department - undergraduate learning assistant (ula)",
+      "yale wildalg lab - ai researcher under professor liu ($700k funding)",
+      "y/cs - software developer + ctf competitor",
+      "yale daily news - technology desk (software team)",
+      "yhack - organizer for the largest ivy league hackathon (800+ hackers)"
+    ],
     // The button under the intro: it stirs the bowl, then opens the photo album.
     stirPrompt: "click me to stir for a surprise",
-    // Above that button sit a little bowl (it stirs too) and a lime.
+    // To its right, an arrow to a little bowl (it stirs too), then a lime
+    // with a smaller arrow and this note pointing at it.
+    limeNote: "(another surprise?!)",
     // Clicking the lime pops up this list.
     tierTitle: "my soup tier list",
     tierBest: "mom's soup (the best and not rankable)",

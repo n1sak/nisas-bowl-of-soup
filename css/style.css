@@ -530,6 +530,28 @@ body[data-mode="intro"] .obj { pointer-events: none; }
 /* -- about */
 .stir-btn { margin: .4em 0 1em; font-size: 24px; }
 
+/* "currently:" and the positions: "~" lines, the ~ hanging to the left */
+.about-now { margin: 1.4em 0 .6em; max-width: 32em; }
+.about-now .now-title { margin-bottom: .2em; }
+.tilde-list { list-style: none; margin: 0; padding: 0; }
+.tilde-list li { display: flex; gap: .45em; line-height: 1.38; margin: 0 0 .25em; }
+.tilde-list .tilde { flex: none; color: var(--ink-soft); }
+.now-list { font-size: 21px; }
+.positions { margin-top: .9em; }
+.positions-btn { font-size: 21px; }
+.positions-list { font-size: 19px; padding-top: .55em; }
+/* it slides open (its height from 0 to the list's own) */
+.positions-drawer {
+  display: grid; grid-template-rows: 0fr;
+  opacity: 0; visibility: hidden;
+  transition: grid-template-rows .35s ease, opacity .3s ease, visibility 0s .35s;
+}
+.positions-drawer > ul { overflow: hidden; min-height: 0; }
+.positions.is-open .positions-drawer {
+  grid-template-rows: 1fr; opacity: 1; visibility: visible;
+  transition: grid-template-rows .35s ease, opacity .3s ease .05s, visibility 0s;
+}
+
 /* the little bowl and the lime above "click me to stir" */
 /* "click me to stir", with the bowl and lime to its right. The top padding
    leaves room for the little spoon, which pokes up out of the bowl. */
@@ -538,6 +560,20 @@ body[data-mode="intro"] .obj { pointer-events: none; }
   margin: .4em 0 1em; padding-top: 44px;
 }
 .about-bowls .stir-btn { margin: 0 6px 14px 0; }
+/* no wavy line under it: an arrow points from it to the little bowl */
+.about-bowls .stir-btn, .about-bowls .stir-btn:hover { background-image: none; padding-bottom: 0; }
+.about-pair { display: inline-flex; align-items: flex-end; gap: 10px; }
+/* the arrow from "click me" at the table (its curve fills the lower part
+   of its square, the point at the bottom right) */
+.hint-arrow { display: block; flex: none; max-width: none; mix-blend-mode: multiply; opacity: .7; pointer-events: none; }
+.stir-arrow { width: 74px; height: 74px; margin: 0 -4px 22px 0; rotate: -18deg; }
+.stir-btn:hover + .about-pair .stir-arrow { animation: arrow-nudge .9s ease-in-out infinite; }
+/* the lime's: smaller, turned round to point back at it, its words at its tail */
+.lime-note { display: inline-flex; align-items: center; cursor: pointer; margin-left: -4px; }
+.lime-arrow { width: 46px; height: 46px; scale: -1 1; rotate: 14deg; margin: 0 2px 6px 0; }
+.lime-note-words { font-size: 17px; color: var(--ink-soft); white-space: nowrap; margin-bottom: 10px; }
+.lime-note .hw-ink { opacity: .85; }
+@keyframes arrow-nudge { 50% { translate: 5px 2px; } }
 .about-bowl .mini { transform-origin: 50% 85%; }
 /* the little spoon: hidden until a stir; its slot in the rim hides while it's in */
 .mini-spoon { opacity: 0; transition: opacity .35s ease; pointer-events: none; }
@@ -1015,6 +1051,8 @@ body[data-room="secret"] .room .back-end { display: block; width: 100%; max-widt
   html, body { font-size: 18px; }
   .room-scroll { padding: calc(var(--panel-top, 0px) + 2vh) 7vw 10vh; }
   .lede { font-size: 21px; }
+  .now-list, .positions-btn { font-size: 19px; }
+  .positions-list { font-size: 17px; }
   .room-title { font-size: 32px; }
   .thought-title { font-size: 26px; }
   .thought-excerpt, .thought-body p { font-size: 20px; }
