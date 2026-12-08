@@ -9,7 +9,11 @@
   const C = S.C.album;
 
   const TITLE_H = 58;        // room for the group's title at the top of its first page
-  const CAP_FONT = 18;       // caption size, in css px (matches .snap-cap)
+  // caption size, in css px (matches .snap-cap; a little smaller on a phone)
+  const capFont = () => (single() ? 15 : 18);
+  // On a phone each page holds about this many photos (a big one counts as
+  // 3), so a group runs over a few pages and its photos stay a good size.
+  const PHONE_LOAD = 5;
   // how far a caption's label sits up over its photo's bottom edge (less on
   // a phone, where the photos are small); set on the book as --cap-over
   const capOver = () => (single() ? 7 : 14);
@@ -39,8 +43,9 @@
     // under the photo: its label sits partly up over the photo's bottom edge.
     const capRoom = (ph, cw) => {
       if (!ph.caption) return 0;
-      const lines = Math.ceil((ph.caption.length * CAP_FONT * 0.6) / (cw * 0.98 - 16));
-      return Math.max(0, lines * CAP_FONT * 1.12 + CAP_PAD - capOver()) + 8;
+      const f = capFont();
+      const lines = Math.ceil((ph.caption.length * f * 0.6) / (cw * 0.98 - 16));
+      return Math.max(0, lines * f * 1.12 + CAP_PAD - capOver()) + 8;
     };
     const slotOf = (cx, cy, w, h, cw) => ({
       x: ((cx - w / 2) / pageW) * 100, y: ((cy - h / 2) / pageHpx) * 100,
@@ -151,22 +156,31 @@
   }
 
   // Each group is a spread: its first half (under the title) on the left
-  // page, the rest on the right.
+  // page, the rest on the right. On a phone (one page at a time) a group
+  // runs over as many pages as it needs for about PHONE_LOAD photos each.
   function makePages() {
     const out = [];
     let first = 0;
     flat = [];
     (C.groups || []).forEach((g, gi) => {
-      // split so both pages carry about the same load; a big photo takes the room of ~3
+      // split so the pages carry about the same load; a big photo takes the room of ~3
       const wt = g.photos.map(ph => ph.big ? 3 : 1), total = wt.reduce((a, b) => a + b, 0);
       const n = g.photos.length;
-      let k = Math.floor(n / 2), best = Infinity, left = 0;
-      for (let i = 0; i <= n; i++) {
-        const d = Math.abs(total - 2 * left);
-        if (d < best) { best = d; k = i; }
-        left += wt[i] || 0;
+      const parts = single() ? Math.max(1, Math.min(n, Math.ceil(total / PHONE_LOAD))) : 2;
+      // cut where the running load is closest to each even share
+      const cuts = [0];
+      for (let p = 1; p < parts; p++) {
+        const want = (total * p) / parts;
+        let k = cuts[p - 1] + 1, best = Infinity, left = 0;
+        for (let i = 0; i <= n; i++) {
+          const d = Math.abs(left - want);
+          if (i > cuts[p - 1] && i <= n - (parts - p) && d < best) { best = d; k = i; }
+          left += wt[i] || 0;
+        }
+        cuts.push(k);
       }
-      const halves = [g.photos.slice(0, k), g.photos.slice(k)];
+      cuts.push(n);
+      const halves = cuts.slice(0, -1).map((c, i) => g.photos.slice(c, cuts[i + 1]));
       halves.forEach((photos, hi) => {
         out.push({
           title: hi === 0 ? g.title : null,
@@ -318,7 +332,7 @@
   // in the next frame, once her letters are in.
   function fitCaps(root) {
     requestAnimationFrame(() => root.querySelectorAll(".snap-cap").forEach((c) => {
-      let f = CAP_FONT;
+      let f = capFont();
       c.style.fontSize = "";
       while (c.scrollWidth > c.clientWidth + 1 && f > 11) { f -= 0.5; c.style.fontSize = f + "px"; }
     }));

@@ -680,6 +680,7 @@ body[data-mode="intro"] .obj { pointer-events: none; }
   box-shadow: 0 1px 2px rgb(0 0 0 / .12), 0 1px 6px rgb(0 0 0 / .06);
   rotate: var(--cr);
 }
+.book.is-single .snap-cap { font-size: 15px; }   /* (capFont() in album.js) */
 /* each group's name, written at the top of its first page */
 .album-page-title {
   position: absolute; left: 7%; top: 18px; margin: 0;
