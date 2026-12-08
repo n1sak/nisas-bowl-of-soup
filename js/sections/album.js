@@ -93,15 +93,36 @@
         // (as far as the row's height allows).
         const rcw = c < per ? Wa / c : cw;
         const x0 = M + (Wa - c * rcw) / 2;
+        // A photo marked size: 1.2 (say) gets a wider column, made from room
+        // its neighbours aren't using (a tall photo beside it is narrower than
+        // its column); the neighbours keep their size.
+        const row = list.slice(i, i + c);
+        let cols = row.map(() => rcw);
+        if (row.some((ph) => ph.size > 1)) {
+          cols = row.map((ph, j) => ph.size > 1 ? rcw * ph.size : Math.min(rcw, sizes[i + j].w / 0.95 + 4));
+          const spare = c * rcw - cols.reduce((t, v) => t + v, 0);
+          if (spare >= 0) cols = cols.map((v) => v + spare / c);
+          else {
+            let over = -spare;
+            cols = cols.map((v, j) => {
+              if (!(row[j].size > 1) || over <= 0) return v;
+              const cut = Math.min(over, v - rcw); over -= cut; return v - cut;
+            });
+          }
+        }
+        let cx = x0;
         for (let j = 0; j < c; j++, i++) {
           let { w, h } = sizes[i];
-          if (rcw > cw) {
-            const g = Math.max(1, Math.min(1.3, (rcw * 0.95) / w, (ch * 0.95) / h));
+          const col = cols[j], ph = list[i];
+          const most = ph.size > 1 ? ph.size : 1.3;
+          if (col > cw || ph.size > 1) {
+            const g = Math.max(1, Math.min(most, (col * 0.95) / w, (ch * 0.95) / h));
             w *= g; h *= g;
           }
           out.push(slotOf(
-            x0 + rcw * (j + 0.5) + (rnd() - 0.5) * rcw * 0.03,
-            rowTop + ch / 2 + (rnd() - 0.5) * ch * 0.03, w, h, rcw));
+            cx + col / 2 + (rnd() - 0.5) * col * 0.03,
+            rowTop + ch / 2 + (rnd() - 0.5) * ch * 0.03, w, h, col));
+          cx += col;
         }
         rowTop += ch + caps[k];
       });

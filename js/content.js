@@ -67,6 +67,8 @@ window.SOUP_CONTENT = {
     // w and h are the picture's size, used to lay the pages out before they
     // load. caption: "..." is written under a photo; alt: "..." describes it.
     // Add video: true for a video. Click any photo to see it big.
+    // size: 1.25 makes a photo a bit bigger than the others in its row (it
+    // takes room a tall photo beside it isn't using). big: true gives it a row of its own.
     // true shows a little number on each photo (handy for saying which is which).
     numbered: false,
     groups: [
@@ -155,10 +157,10 @@ window.SOUP_CONTENT = {
         { src: "assets/album/c0918.mp4", w: 1920, h: 1080, video: true, caption: "fav place w/ my fav person", alt: "" },
         { src: "assets/album/dsc05993.jpg", w: 1400, h: 788, caption: "ISN + aladdin on broadway!", alt: "" },
         { src: "assets/album/c1015.mp4", w: 3840, h: 2160, video: true, caption: "can't spell smile without shriya", alt: "" },
-        { src: "assets/album/dsc05923-2.jpg", w: 1400, h: 788, caption: "20th birthday!", alt: "" },
+        { src: "assets/album/dsc05375.jpg", w: 1400, h: 788, size: 1.25, caption: "dinner with shriya", alt: "" },
         { src: "assets/album/img-6589.jpg", w: 1050, h: 1400, caption: "surprise party!", alt: "" },
         { src: "assets/album/c1028.mp4", w: 3840, h: 2160, video: true, caption: "so loved!", alt: "" },
-        { src: "assets/album/dsc05375.jpg", w: 1400, h: 788, caption: "dinner with shriya", alt: "" },
+        { src: "assets/album/dsc05923-2.jpg", w: 1400, h: 788, caption: "20th birthday!", alt: "" },
         { src: "assets/album/109-3122.jpg", w: 1400, h: 909, caption: "favorite transportation", alt: "" },
         { src: "assets/album/slithery-sisters.jpg", w: 1400, h: 937, caption: "slithery sisters", alt: "" },
         { src: "assets/album/best-show.jpg", w: 1400, h: 933, caption: "a masterpiece", alt: "" },
