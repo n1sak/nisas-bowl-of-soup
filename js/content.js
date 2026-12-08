@@ -168,7 +168,7 @@ window.SOUP_CONTENT = {
         { src: "assets/album/dsc00335.jpg", w: 1400, h: 788, caption: "nyc with gauri", alt: "" },
         { src: "assets/album/c0918.mp4", w: 1920, h: 1080, video: true, caption: "fav place w/ my fav person", alt: "" },
         { src: "assets/album/dsc05993.jpg", w: 1400, h: 788, caption: "ISN + aladdin on broadway!", alt: "" },
-        { src: "assets/album/c1015.mp4", w: 3840, h: 2160, video: true, caption: "can't spell smile without shriya", alt: "" },
+        { src: "assets/album/c1015.mp4", w: 3840, h: 2160, video: true, caption: "ice cream cake!", alt: "" },
         { src: "assets/album/dsc05375.jpg", w: 1400, h: 788, size: 1.25, caption: "dinner with shriya", alt: "" },
         { src: "assets/album/img-6589.jpg", w: 1050, h: 1400, caption: "surprise party!", alt: "" },
         { src: "assets/album/c1028.mp4", w: 3840, h: 2160, video: true, caption: "so loved!", alt: "" },
