@@ -65,6 +65,18 @@
       if (!S.state.room || e.ctrlKey || scrollEl.contains(e.target) || (e.target.closest && e.target.closest(".lightbox"))) return;
       scrollEl.scrollTop += e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY;
     }, { passive: true });
+    // On a touch screen the scroller takes the finger (so the page scrolls
+    // wherever it's dragged); a tap on its bare paper goes on to whatever of
+    // the little table is under it.
+    scrollEl.addEventListener("click", (e) => {
+      if (e.target !== scrollEl) return;
+      scrollEl.style.pointerEvents = "none";
+      const under = document.elementFromPoint(e.clientX, e.clientY);
+      scrollEl.style.pointerEvents = "";
+      if (under && !roomEl.contains(under)) {
+        under.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, clientX: e.clientX, clientY: e.clientY }));
+      }
+    });
   }
 
   // Put the page back to its top; the table glides back down with it.

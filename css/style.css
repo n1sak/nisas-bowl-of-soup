@@ -422,6 +422,12 @@ body[data-mode="intro"] .obj { pointer-events: none; }
   -webkit-overflow-scrolling: touch;
 }
 .room-scroll > * { pointer-events: auto; }
+/* On a touch screen the page takes the finger itself, so a drag anywhere
+   (over the photos, the paper beside them or the little table) scrolls it;
+   a tap on the bare paper is passed on to the table (js/rooms.js). */
+@media (hover: none) and (pointer: coarse) {
+  .room-scroll { pointer-events: auto; }
+}
 .room-body { max-width: 900px; margin-left: auto; margin-right: auto; }
 .room .back-end { display: block; width: 100%; max-width: 900px; margin-left: auto; margin-right: auto; }
 .room:not(.is-open) .pane { translate: 0 14px; }
