@@ -127,13 +127,14 @@ window.SOUP_DRAWINGS = (function () {
     wide: {
       w: 1600, h: 1000,
       intro: {
-        // (a little smaller and higher than before, to leave room for the
-        // tagline under "bowl of soup")
-        logo:  { x: 497.5, y: -14,  s: 0.40 },   // ink centred on the page
-        plain: { x: 660.8, y: 550,  s: 0.22 }  // bowl's ink centred on the page, under the tagline
+        logo:  { x: 483.5, y: 7.9,  s: 0.42 },   // ink centred on the page
+        plain: { x: 660.8, y: 535,  s: 0.22 },  // bowl's ink centred on the page, under "bowl of soup"
+        // "cs + math @ yale · linkedin": x is its middle, y its top, f its letter size
+        tagline: { x: 800, y: 933, f: 40 }       // under the plain bowl
       },
       table: {
         logo:  { x: 39.2,  y: 30,    s: 0.21 },
+        tagline: { x: 779, y: 774, f: 27 },      // under Nisa's soup
         plain: { x: 567.5, y: 149.6, s: 0.346 }, // lines up with Nisa's soup
         bowl:  { x: 518.9, y: 134.7, s: 0.36 },   // bowl-only.jpg sits 22px left, 38px up from the first drawing
         shelfLeft:  { x: 213,   y: -44.9, s: 0.58 },
@@ -144,11 +145,13 @@ window.SOUP_DRAWINGS = (function () {
     tall: {
       w: 1000, h: 1900,
       intro: {
-        logo:  { x: 0.3,   y: 30,   s: 0.66 },
-        plain: { x: 234.2, y: 990,  s: 0.42 }  // same
+        logo:  { x: 0.3,   y: 68.2, s: 0.66 },
+        plain: { x: 234.2, y: 930,  s: 0.42 },  // same
+        tagline: { x: 500, y: 1683, f: 62 }
       },
       table: {
-        logo:  { x: 8,     y: -8,    s: 0.3 },   // (up and left, so the tagline clears the steam)
+        logo:  { x: 24.6,  y: 22.8,  s: 0.3 },
+        tagline: { x: 498, y: 1276, f: 44 },     // between the soup and the condiments
         plain: { x: 169.5, y: 322.6, s: 0.5388 },
         bowl:  { x: 94,    y: 300.3, s: 0.56 },
         // On phones the lineup goes back together exactly as drawn.

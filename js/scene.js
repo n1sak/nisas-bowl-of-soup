@@ -74,8 +74,9 @@
     return h;
   }
 
-  // "cs + math @ yale · linkedin" in her letters, centred under "bowl of
-  // soup" (logo-drawing units, so it moves and shrinks with the logo).
+  // "cs + math @ yale · linkedin" in her letters, under the bowl: under the
+  // plain bowl on the opening, and it rides down with it to sit under
+  // Nisa's soup at the table (stage units, see layouts in drawings.js).
   function taglineEl() {
     const T = S.C.tagline;
     if (!T) return null;
@@ -116,9 +117,7 @@
     Object.entries({ "--x": 105, "--y": 110, "--w": 1185, "--h": 1090 }).forEach(([k, v]) => replay.style.setProperty(k, v));
     logo.appendChild(replay);
     logo.appendChild(heart);
-    const tagline = taglineEl();
-    if (tagline) logo.appendChild(tagline);
-    scene.els.rows = rows; scene.els.heart = heart; scene.els.replay = replay; scene.els.tagline = tagline;
+    scene.els.rows = rows; scene.els.heart = heart; scene.els.replay = replay;
 
     // The plain bowl from the opening film.
     const plain = S.group("plain", "grp-plain");
@@ -170,6 +169,9 @@
     });
 
     [plain, bowl, shelfLeft, shelfRight, logo].forEach((g) => stage.appendChild(g));
+    const tagline = taglineEl();
+    if (tagline) stage.appendChild(tagline);
+    scene.els.tagline = tagline;
 
     Object.assign(scene.groups, { logo, plain, bowl, shelfLeft, shelfRight });
 
@@ -208,6 +210,14 @@
     const carry = Math.sin(Math.PI * pp) * 70 + Math.abs(Math.sin(3 * Math.PI * pp)) * 18 * (1 - pp);
     g.plain.style.translate = carry > 0.01 ? `0 calc(var(--u) * ${(-carry).toFixed(2)})` : "";
     g.plain.style.visibility = p >= 0.68 ? "hidden" : "";
+
+    // The tagline rides along under the bowl.
+    const tg = scene.els.tagline;
+    if (tg && I.tagline && T.tagline) {
+      tg.style.setProperty("--tx", S.lerp(I.tagline.x, T.tagline.x, pp).toFixed(1));
+      tg.style.setProperty("--ty", S.lerp(I.tagline.y, T.tagline.y, pp).toFixed(1));
+      tg.style.setProperty("--tf", S.lerp(I.tagline.f, T.tagline.f, pp).toFixed(2));
+    }
 
     // Nisa's soup fills from the bottom up to the top of the spoon...
     S.placeGroup(g.bowl, T.bowl);

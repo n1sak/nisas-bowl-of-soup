@@ -85,7 +85,7 @@
     write(nisas, 1450, 1500);
     later(3000, () => { sc.els.heart.classList.add("is-in"); sc.poke(sc.els.heart, "heart-in"); });
     write(bowlOfSoup, 3350, 1200);
-    later(4500, () => { if (sc.els.tagline) sc.els.tagline.classList.add("is-in"); });
+    later(4900, () => { if (sc.els.tagline) sc.els.tagline.classList.add("is-in"); });   // once the bowl is up
     placeHint();
     hint.classList.remove("is-in");
     later(5200, () => { if (S.state.mode === "intro" && current < 0.01) hint.classList.add("is-in"); });
