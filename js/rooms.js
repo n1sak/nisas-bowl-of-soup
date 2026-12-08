@@ -114,6 +114,7 @@
   }
   // Is the table on screen (at its place, or lifted above a section)?
   rooms.tableShowing = () => S.state.mode === "table" && !OWN_PAGE[S.state.room];
+  rooms.isOwnPage = (sectionId) => !!OWN_PAGE[sectionId];
 
   /* ---- open / close ---------------------------------------------------- */
   rooms.open = function (sectionId, opts = {}) {

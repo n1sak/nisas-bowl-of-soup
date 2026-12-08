@@ -48,7 +48,9 @@
         S.intro.skip();
         if (hash && S.sections[hash]) {
           history.replaceState(null, "", location.pathname + location.search);
-          setTimeout(() => S.rooms.open(hash), 250);
+          // (a page of its own opens at once, so the table never shows first)
+          if (S.rooms.isOwnPage(hash)) S.rooms.open(hash);
+          else setTimeout(() => S.rooms.open(hash), 250);
         }
       } else {
         S.intro.play();

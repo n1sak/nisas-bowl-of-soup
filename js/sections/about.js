@@ -67,13 +67,13 @@
     // they wrap onto a new line together), and a smaller one pointing back
     // at the lime from "(another surprise?!)".
     const toBowl = S.el("span", "about-pair");
-    toBowl.append(hintArrow("stir-arrow"), littleBowl);
+    toBowl.append(hintArrow("stir-arrow", "->"), littleBowl);
     const toLime = S.el("span", "about-pair");
     toLime.appendChild(lime);
     if (C.limeNote) {
       const note = S.el("span", "lime-note");
       note.setAttribute("aria-hidden", "true");   // (the lime button says it)
-      note.append(hintArrow("lime-arrow"), S.el("span", "lime-note-words", C.limeNote));
+      note.append(hintArrow("lime-arrow", "<-"), S.el("span", "lime-note-words", C.limeNote));
       note.addEventListener("click", () => openTier(lime));
       toLime.appendChild(note);
     }
@@ -155,15 +155,11 @@
     pane.appendChild(box);
   }
 
-  // The little curved arrow from "click me" at the table (the one drawn in
-  // her style, js/sections/kitchen-art.js), sized and turned in the css.
-  function hintArrow(className) {
-    const img = new Image();
-    img.className = "hint-arrow " + className;
-    img.alt = "";
-    img.setAttribute("aria-hidden", "true");
-    img.src = S.kitchenArt("arrow");
-    return img;
+  // A little arrow, written in her letters: "->" or "<-".
+  function hintArrow(className, arrow) {
+    const a = S.el("span", "hint-arrow " + className, arrow);
+    a.setAttribute("aria-hidden", "true");
+    return a;
   }
 
   // A few pieces of one drawing, shown together `width` css px wide.
