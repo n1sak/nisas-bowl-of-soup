@@ -94,10 +94,8 @@ window.SOUP_CONTENT = {
         { src: "assets/album/dsc00029.jpg", w: 1400, h: 933, caption: "snowball fight", alt: "" },
         { src: "assets/album/dsc01439.jpg", w: 1400, h: 933, caption: "where's the ground?", alt: "" },
         { src: "assets/album/screen-recording-2026-02-12-at-6-31-34-pm.mp4", w: 960, h: 544, video: true, caption: "curling!", alt: "" },
-        { src: "assets/album/dsc04708.jpg", w: 1400, h: 788, caption: "fdoc", alt: "" },
         { src: "assets/album/img-7075.mp4", w: 1918, h: 1438, video: true, caption: "blue wave", alt: "" },
-        { src: "assets/album/dsc02052-2.jpg", w: 1400, h: 933, caption: "formal time!", alt: "" },
-        { src: "assets/album/img-0272.mp4", w: 2160, h: 3840, video: true, caption: "\"studying\" outside", alt: "" }
+        { src: "assets/album/dsc02052-2.jpg", w: 1400, h: 933, caption: "formal time!", alt: "" }
         ]
       },
       {
@@ -123,6 +121,8 @@ window.SOUP_CONTENT = {
         photos: [
         { src: "assets/album/img-7402.mp4", w: 1116, h: 1488, video: true, caption: "sjc airport robot", alt: "" },
         { src: "assets/album/img-6686.jpg", w: 1400, h: 1050, caption: "DECLARED CS+Math!", alt: "" },
+        { src: "assets/album/dsc04708.jpg", w: 1400, h: 788, caption: "fdoc", alt: "" },
+        { src: "assets/album/img-0272.mp4", w: 2160, h: 3840, video: true, caption: "\"studying\" outside", alt: "" },
         { src: "assets/album/dsc04845-2.jpg", w: 1400, h: 788, caption: "organizing yale's cs career fair!", alt: "" },
         { src: "assets/album/dsc04544.jpg", w: 1400, h: 841, caption: "yc startup school", alt: "" },
         { src: "assets/album/c0975.mp4", w: 1920, h: 1080, video: true, caption: "the coolest train", alt: "" },
