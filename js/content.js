@@ -148,6 +148,8 @@ window.SOUP_CONTENT = {
         { src: "assets/album/amsterdam.jpg", w: 1400, h: 933, caption: "amsterdam, netherlands", alt: "" },
         { src: "assets/album/san-jose.jpg", w: 1400, h: 933, caption: "san jose, california", alt: "" },
         { src: "assets/album/little-yosemite.jpg", w: 1400, h: 933, caption: "little yosemite, california", alt: "" },
+        { src: "assets/album/yellowstone.jpg", w: 1400, h: 1050, caption: "yellowstone, wyoming", alt: "" },
+        { src: "assets/album/sitka.jpg", w: 1400, h: 1050, caption: "sitka, alaska", alt: "" },
         { src: "assets/album/c0560.mp4", w: 2740, h: 1540, video: true, big: true, caption: "backpacking the appalachian mountains!", alt: "" }
         ]
       },
