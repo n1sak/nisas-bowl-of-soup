@@ -127,8 +127,10 @@ window.SOUP_DRAWINGS = (function () {
     wide: {
       w: 1600, h: 1000,
       intro: {
-        logo:  { x: 483.5, y: 7.9,  s: 0.42 },   // ink centred on the page
-        plain: { x: 660.8, y: 535,  s: 0.22 }  // bowl's ink centred on the page, under "bowl of soup"
+        // (a little smaller and higher than before, to leave room for the
+        // tagline under "bowl of soup")
+        logo:  { x: 497.5, y: -14,  s: 0.40 },   // ink centred on the page
+        plain: { x: 660.8, y: 550,  s: 0.22 }  // bowl's ink centred on the page, under the tagline
       },
       table: {
         logo:  { x: 39.2,  y: 30,    s: 0.21 },
@@ -142,11 +144,11 @@ window.SOUP_DRAWINGS = (function () {
     tall: {
       w: 1000, h: 1900,
       intro: {
-        logo:  { x: 0.3,   y: 68.2, s: 0.66 },
-        plain: { x: 234.2, y: 930,  s: 0.42 }  // same
+        logo:  { x: 0.3,   y: 30,   s: 0.66 },
+        plain: { x: 234.2, y: 990,  s: 0.42 }  // same
       },
       table: {
-        logo:  { x: 24.6,  y: 22.8,  s: 0.3 },
+        logo:  { x: 8,     y: -8,    s: 0.3 },   // (up and left, so the tagline clears the steam)
         plain: { x: 169.5, y: 322.6, s: 0.5388 },
         bowl:  { x: 94,    y: 300.3, s: 0.56 },
         // On phones the lineup goes back together exactly as drawn.

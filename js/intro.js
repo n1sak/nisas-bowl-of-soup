@@ -55,6 +55,7 @@
     const sc = S.scene;
     sc.els.rows.forEach((r) => r.classList.remove("is-writing", "is-written"));
     sc.els.heart.classList.remove("is-in");
+    if (sc.els.tagline) sc.els.tagline.classList.remove("is-in");
     sc.groups.plain.classList.remove("is-in");
     sc.groups.plain.querySelectorAll(".write").forEach((p) => p.classList.remove("is-writing", "is-written"));
   }
@@ -62,6 +63,7 @@
     const sc = S.scene;
     sc.els.rows.forEach((r) => { r.classList.remove("is-writing"); r.classList.add("is-written"); });
     sc.els.heart.classList.add("is-in");
+    if (sc.els.tagline) sc.els.tagline.classList.add("is-in");
     sc.groups.plain.classList.add("is-in");
     sc.groups.plain.querySelectorAll(".write").forEach((p) => p.classList.add("is-written"));
   }
@@ -83,6 +85,7 @@
     write(nisas, 1450, 1500);
     later(3000, () => { sc.els.heart.classList.add("is-in"); sc.poke(sc.els.heart, "heart-in"); });
     write(bowlOfSoup, 3350, 1200);
+    later(4500, () => { if (sc.els.tagline) sc.els.tagline.classList.add("is-in"); });
     placeHint();
     hint.classList.remove("is-in");
     later(5200, () => { if (S.state.mode === "intro" && current < 0.01) hint.classList.add("is-in"); });

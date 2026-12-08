@@ -74,6 +74,30 @@
     return h;
   }
 
+  // "cs + math @ yale · linkedin" in her letters, centred under "bowl of
+  // soup" (logo-drawing units, so it moves and shrinks with the logo).
+  function taglineEl() {
+    const T = S.C.tagline;
+    if (!T) return null;
+    const t = document.createElement("div");
+    t.className = "tagline";
+    t.appendChild(document.createTextNode(T.text));
+    if (T.link) {
+      t.appendChild(document.createTextNode(" · "));
+      const a = document.createElement("a");
+      a.className = "faint-link tagline-link";
+      a.href = T.link.href;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = T.link.label;
+      // a click here shouldn't also start the opening film
+      a.addEventListener("click", (ev) => ev.stopPropagation());
+      t.appendChild(a);
+    }
+    S.hand.writeIn(t);
+    return t;
+  }
+
   function build() {
     const stage = document.getElementById("stage");
     scene.stage = stage;
@@ -92,7 +116,9 @@
     Object.entries({ "--x": 105, "--y": 110, "--w": 1185, "--h": 1090 }).forEach(([k, v]) => replay.style.setProperty(k, v));
     logo.appendChild(replay);
     logo.appendChild(heart);
-    scene.els.rows = rows; scene.els.heart = heart; scene.els.replay = replay;
+    const tagline = taglineEl();
+    if (tagline) logo.appendChild(tagline);
+    scene.els.rows = rows; scene.els.heart = heart; scene.els.replay = replay; scene.els.tagline = tagline;
 
     // The plain bowl from the opening film.
     const plain = S.group("plain", "grp-plain");

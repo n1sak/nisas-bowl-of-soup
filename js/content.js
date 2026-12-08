@@ -12,6 +12,12 @@ window.SOUP_CONTENT = {
   backLabel: "back to the table",
   // the little note curving toward the spoon, at the table
   spoonHint: "click me",
+  // the line under "welcome to Nisa's bowl of soup", on the opening and at
+  // the table; the link gets a faint wavy underline and opens in a new tab
+  tagline: {
+    text: "cs + math @ yale",
+    link: { label: "linkedin", href: "https://www.linkedin.com/in/nisakeshwani/" }
+  },
 
   /* ---- the spoon: about me --------------------------------------------- */
 
