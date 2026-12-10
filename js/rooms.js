@@ -144,6 +144,7 @@
     lastFocus = sc.objects[objId];
     S.state.room = sectionId;
     document.body.dataset.room = sectionId;
+    if (S.visits) S.visits.event("open-" + sectionId, "opened " + sectionId);
 
     if (OWN_PAGE[sectionId]) {
       // A page of its own: the table steps out of the way.

@@ -82,6 +82,7 @@
     let t;
     b.addEventListener("click", () => {
       const number = digits(p.number);
+      S.visits.event("copied-number", "copied number");
       S.copyText(number).then(() => {
         tip.replaceChildren(S.hand.spell(p.copied));
         tip.classList.add("is-shown");

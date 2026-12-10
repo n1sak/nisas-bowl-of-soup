@@ -45,6 +45,7 @@
         ev.stopPropagation();
         if (!c.copy) return;
         ev.preventDefault();
+        S.visits.event("copied-email", "copied email");
         copyText(c.copy).then(() => say(c.copied), () => { location.href = c.href; });
       });
       nav.appendChild(a);
@@ -70,12 +71,14 @@
   }
 
   function boot() {
+    S.visits.load();
     S.scene.build();
     S.rooms.init();
     // Every word inside the sections (and the skip link) in Nisa's letters.
     S.hand.watch(document.getElementById("room"));
     S.hand.writeIn(document.querySelector(".skip"));
     cornerLinks();
+    S.visits.counter();
 
     const skip = document.querySelector(".skip");
     skip.addEventListener("click", (e) => {

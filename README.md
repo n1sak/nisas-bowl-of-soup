@@ -36,6 +36,8 @@ To put the table back down (the page underneath closes): her little table drawin
 
 In the bottom-right corner, the whole time (opening, table, every page, secret kitchen), there's a little L and M in her letters, each with a short wavy underline: L opens her linkedin in a new tab; M copies her email and "email copied!" floats up just above the letters for a couple of seconds (if a browser won't copy, M starts an email to her instead) (`corner` in `js/content.js`). They sit on a soft patch of white so a page scrolling under them doesn't run into them, and the big photo view covers them.
 
+**Visits.** Visits are counted with [GoatCounter](https://www.goatcounter.com) (`js/visits.js`): anonymous totals only, no cookies, nothing that identifies a person. Nisa's private dashboard shows visits and unique visitors per day, where people came from, country and region, phone or laptop and browser, plus events for what they did: `open-<room>` each time a condiment's page opens (`open-secret` for the secret kitchen), `copied-email` and `copied-number`. In the bottom-left corner, "visitor #1,234" is written in her letters on the same soft patch of white as the L and M (the number is the total visits from GoatCounter). Set it up with `visits.goatcounter` in `js/content.js` (the site's code, the "xyz" in xyz.goatcounter.com); while it's `null` nothing is counted or shown. In GoatCounter's settings, "Allow adding visitor counts on your website" must be on for the corner counter, and "Region" under data collection for regions. Visits from the laptop's local copy aren't counted.
+
 **Small surprises**
 - Move the mouse quickly through the steam and it leans away, like you're blowing on it.
 - Click the heart in the logo and it falls into the soup.
