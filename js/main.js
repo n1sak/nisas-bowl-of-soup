@@ -53,6 +53,7 @@
     nav.appendChild(note);
     document.body.appendChild(nav);
   }
+  S.copyText = copyText;
   function copyText(text) {
     if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
     // (older browsers)

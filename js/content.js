@@ -372,6 +372,9 @@ window.SOUP_CONTENT = {
     squeezePrompt: "squeeze me",
     // what drips out of the lime when it's squeezed (under the links)
     squeezeNote: "send me your favorite soup recommendation!",
+    // the little phone after that line: clicking it copies `number` and says
+    // `copied`. Leave number as null and the phone stays hidden.
+    phone: { number: "4088050600", label: "copy my number", copied: "number copied!" },
     // Leave href as null until you have the real link. `shown` is the
     // address written after the name (clicking it goes to the same place).
     links: [

@@ -919,6 +919,19 @@ body[data-mode="intro"] .obj { pointer-events: none; }
 /* -- contact */
 .squeeze-btn { font-size: 24px; margin: 1.2em 0 .3em; }
 .squeeze-note .drop { font-size: 24px; margin: 1.2em 0 .3em; color: var(--ink-soft); }
+.phone-btn {
+  position: relative; display: inline-block; vertical-align: -.3em; margin-left: .3em;
+  padding: 0; border: 0; background: none; cursor: pointer; font: inherit;
+}
+.phone-btn img { display: block; height: 1.45em; width: auto; transition: rotate .2s, translate .2s; }
+.phone-btn:hover img, .phone-btn:focus-visible img { rotate: -8deg; translate: 0 -2px; }
+.phone-btn:focus-visible { outline: 2px dashed var(--ink-faint); outline-offset: 3px; }
+.phone-note {
+  position: absolute; left: 50%; bottom: calc(100% + 6px); font-size: 19px; white-space: nowrap; color: var(--ink-soft);
+  padding: 2px 6px; border-radius: 12px; background: rgb(255 255 255 / .9); box-shadow: 0 0 8px 6px rgb(255 255 255 / .9);
+  pointer-events: none; opacity: 0; transform: translate(-50%, 6px); transition: opacity .3s ease, transform .3s ease;
+}
+.phone-note.is-shown { opacity: 1; transform: translate(-50%, 0); }
 .drops { list-style: none; padding: 0; margin: 1em 0 0; }
 .drop {
   font-size: 28px;

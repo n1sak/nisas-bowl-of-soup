@@ -63,7 +63,32 @@
     btn.hidden = true;
     const drop = S.el("p", "drop", C.squeezeNote);
     drop.style.setProperty("--delay", "0ms");
+    if (C.phone && C.phone.number) drop.appendChild(phoneButton(C.phone));
     note.appendChild(drop);
+  }
+
+  // The little drawn phone after the note: copies her number and says so.
+  function phoneButton(p) {
+    const b = S.el("button", "phone-btn");
+    b.type = "button";
+    b.title = p.label;
+    b.setAttribute("aria-label", p.label);
+    const img = S.el("img");
+    img.src = "assets/drawings/phone.png";
+    img.alt = "";
+    const tip = S.el("span", "phone-note");
+    tip.setAttribute("role", "status");
+    b.append(img, tip);
+    let t;
+    b.addEventListener("click", () => {
+      S.copyText(p.number).then(() => {
+        tip.replaceChildren(S.hand.spell(p.copied));
+        tip.classList.add("is-shown");
+        clearTimeout(t);
+        t = setTimeout(() => tip.classList.remove("is-shown"), 1800);
+      }, () => { location.href = "tel:" + p.number.replace(/[^\d+]/g, ""); });
+    });
+    return b;
   }
 
   S.sections.contact = {
