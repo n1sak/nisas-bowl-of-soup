@@ -81,14 +81,21 @@
     b.append(img, tip);
     let t;
     b.addEventListener("click", () => {
-      S.copyText(p.number).then(() => {
+      const number = digits(p.number);
+      S.copyText(number).then(() => {
         tip.replaceChildren(S.hand.spell(p.copied));
         tip.classList.add("is-shown");
         clearTimeout(t);
         t = setTimeout(() => tip.classList.remove("is-shown"), 1800);
-      }, () => { location.href = "tel:" + p.number.replace(/[^\d+]/g, ""); });
+      }, () => { location.href = "tel:" + number; });
     });
     return b;
+  }
+
+  // "four zero eight ..." -> "408..." (the number is kept in words in content.js)
+  const WORD_DIGITS = { zero: 0, oh: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9 };
+  function digits(words) {
+    return words.toLowerCase().split(/[^a-z0-9]+/).map((w) => (w in WORD_DIGITS ? WORD_DIGITS[w] : w)).join("");
   }
 
   S.sections.contact = {

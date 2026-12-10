@@ -373,8 +373,10 @@ window.SOUP_CONTENT = {
     // what drips out of the lime when it's squeezed (under the links)
     squeezeNote: "send me your favorite soup recommendation!",
     // the little phone after that line: clicking it copies `number` and says
-    // `copied`. Leave number as null and the phone stays hidden.
-    phone: { number: "4088050600", label: "copy my number", copied: "number copied!" },
+    // `copied`. The number is written out in words so bots reading the page
+    // don't spot a phone number; it's turned back into digits only when the
+    // phone is clicked. Leave number as null and the phone stays hidden.
+    phone: { number: "four zero eight eight zero five zero six zero zero", label: "copy my number", copied: "number copied!" },
     // Leave href as null until you have the real link. `shown` is the
     // address written after the name (clicking it goes to the same place).
     links: [
