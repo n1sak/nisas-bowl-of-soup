@@ -21,7 +21,7 @@ window.SOUP_CONTENT = {
   // Counting visits with GoatCounter (see js/visits.js). goatcounter is the
   // site's code (the "xyz" in xyz.goatcounter.com); null counts nothing.
   // counter is what the bottom-left corner says ({n} is the number).
-  visits: { goatcounter: "nisa", counter: "visitor #{n}" },
+  visits: { goatcounter: "nisa", counter: "unique visitor #{n}" },
 
   // the little letters in the bottom-right corner, there the whole time
   // (M copies `copy` and says `copied`)

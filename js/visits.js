@@ -46,7 +46,7 @@
     fetch(url, { mode: "cors" })
       .then((r) => (r.ok ? r.json() : Promise.reject()))
       .then((d) => {
-        const n = parseInt(String(d.count).replace(/\D/g, ""), 10);
+        const n = parseInt(String(d.count_unique).replace(/\D/g, ""), 10);
         if (!n) return;
         show(V.counter.replace("{n}", n.toLocaleString("en-US")));
       })
