@@ -39,15 +39,17 @@
     document.head.appendChild(s);
   }
 
-  // "visitor #1,234" in the bottom-left corner
+  // "unique visitor #1,234" in the bottom-left corner. The number is
+  // GoatCounter's unique visitors plus visits.startFrom (200 from last site).
   function counter() {
     if (!code || !V.counter) return;
     const url = "https://" + code + ".goatcounter.com/counter/" + encodeURIComponent("/") + ".json";
     fetch(url, { mode: "cors" })
       .then((r) => (r.ok ? r.json() : Promise.reject()))
       .then((d) => {
-        const n = parseInt(String(d.count_unique).replace(/\D/g, ""), 10);
+        let n = parseInt(String(d.count_unique).replace(/\D/g, ""), 10);
         if (!n) return;
+        n += V.startFrom || 0;
         show(V.counter.replace("{n}", n.toLocaleString("en-US")));
       })
       .catch(() => {});   // no count, no counter
